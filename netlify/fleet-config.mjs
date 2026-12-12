@@ -120,6 +120,63 @@ export default {
         "https://photos.smugmug.com/AQUA-LIFE-2021-92-Horizon-FD90-Sky-Lounge/i-5DVtLR6/0/KSHxQQnHLCzNCfmcTbwFH4FKqsVfcSmPwXQpJzDhB/X2/DSC05015-HDR-X2.jpg",
         "https://photos.smugmug.com/AQUA-LIFE-2021-92-Horizon-FD90-Sky-Lounge/i-jDFxCSB/0/NCvgP2qKcrJPmGMsx7tpZxWxGcxS8jMj9f62Zv2JL/X2/20261028_070122-X2.jpg"
       ]
+    },
+    // Gale Yachting (Michael), West Palm Beach, 12 Dec 2026. sell = Gale's public rate; net = 15% commission (confirmed by Michael).
+    "tatou": {
+      name: "Tatou",
+      builder: "Princess V58",
+      feet: 58,
+      year: 2016,
+      type: "Sports Yacht",
+      guests: 12,
+      cabins: 3,
+      net: { "4 hours": 3400, "6 hours": 4250, "8 hours": 5100 },
+      sell: { "4 hours": 4000, "6 hours": 5000, "8 hours": 6000 },
+      departure: "Palm Beach Yacht Club (West Palm Beach)",
+      crew: ["Captain", "Stew"],
+      toys: ["Snorkeling gear with fins", "2 paddleboards", "Water mat", "Inflatable flamingo"],
+      summary: "A sleek Princess V58 sports yacht in West Palm Beach, with a main deck salon made for entertaining and speeds up to 37 knots.",
+      about: [
+        { p: "A sleek Princess V58 sports yacht in West Palm Beach, up to 12 guests. She cruises with confidence and reaches up to 37 knots, ideal for stylish coastal cruising." },
+        { h: "Interior" },
+        { p: "The main deck salon has a U-shaped sofa around a dining table, a sideboard with glass and bottle storage, a refrigerator and a 46 inch TV. Below deck, large hull windows bring natural light into three cabins." },
+        { h: "On board" },
+        { p: "Captain and stew, water, sodas, ice and towels, snorkeling gear, two paddleboards, a water mat and an inflatable flamingo." },
+      ],
+      images: [
+        "https://qegwmcapvobkgarrlvgy.supabase.co/storage/v1/object/public/fleet-images/1770930570567-1fsls3lq4j.png",
+        "https://qegwmcapvobkgarrlvgy.supabase.co/storage/v1/object/public/fleet-images/1770930570567-3w7zxgzijtr.webp",
+        "https://qegwmcapvobkgarrlvgy.supabase.co/storage/v1/object/public/fleet-images/1770930570567-c3l4a8aabkd.webp",
+        "https://qegwmcapvobkgarrlvgy.supabase.co/storage/v1/object/public/fleet-images/1770930570567-up7oqwcqeao.webp"
+      ]
+    },
+    "pacha": {
+      name: "Pacha",
+      builder: "Vanquish VQ58",
+      feet: 58,
+      year: 2023,
+      type: "Sports Yacht",
+      guests: 12,
+      cabins: 1,
+      net: { "4 hours": 5100, "6 hours": 5950, "8 hours": 7225 },
+      sell: { "4 hours": 6000, "6 hours": 7000, "8 hours": 8500 },
+      departure: "Palm Harbor Marina (West Palm Beach)",
+      crew: ["Captain", "Stew"],
+      toys: ["Seabobs", "Tender", "Pool float", "Snorkel gear"],
+      summary: "A 2023 Vanquish VQ58 at Palm Harbor Marina in West Palm Beach: fast, dry and sharp to handle, with open lounging decks and a big swim platform.",
+      about: [
+        { p: "A 2023 Vanquish VQ58 in West Palm Beach, up to 12 guests. Her stepped hull delivers quick acceleration and a comfortable, dry ride even at speed." },
+        { h: "On deck" },
+        { p: "Wide open lounging areas and a generous swim platform for sunbathing and time in the water." },
+        { h: "On board" },
+        { p: "Captain and stew, water, sodas, ice and towels, Seabobs, a tender, a pool float and snorkel gear." },
+      ],
+      images: [
+        "https://qegwmcapvobkgarrlvgy.supabase.co/storage/v1/object/public/fleet-images/1771265985707-7frkyfn0906.png",
+        "https://qegwmcapvobkgarrlvgy.supabase.co/storage/v1/object/public/fleet-images/1771265985707-5yox2lg3o7u.jpg",
+        "https://qegwmcapvobkgarrlvgy.supabase.co/storage/v1/object/public/fleet-images/1771265985707-in96yet6m8.jpeg",
+        "https://qegwmcapvobkgarrlvgy.supabase.co/storage/v1/object/public/fleet-images/1771265985707-r90mxbndiy.webp"
+      ]
     }
   }
 };
