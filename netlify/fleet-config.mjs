@@ -121,7 +121,7 @@ export default {
         "https://photos.smugmug.com/AQUA-LIFE-2021-92-Horizon-FD90-Sky-Lounge/i-jDFxCSB/0/NCvgP2qKcrJPmGMsx7tpZxWxGcxS8jMj9f62Zv2JL/X2/20261028_070122-X2.jpg"
       ]
     },
-    // Gale Yachting (Michael), West Palm Beach, 12 Dec 2026. sell = Gale's public rate; net = 15% commission (confirmed by Michael).
+    // Gale Yachting (Michael), West Palm Beach, 12 Dec 2026. sell = Gale's public rate; net = Gale's rate minus our 15% commission (confirmed by Michael).
     "tatou": {
       name: "Tatou",
       builder: "Princess V58",
@@ -176,6 +176,36 @@ export default {
         "https://qegwmcapvobkgarrlvgy.supabase.co/storage/v1/object/public/fleet-images/1771265985707-5yox2lg3o7u.jpg",
         "https://qegwmcapvobkgarrlvgy.supabase.co/storage/v1/object/public/fleet-images/1771265985707-in96yet6m8.jpeg",
         "https://qegwmcapvobkgarrlvgy.supabase.co/storage/v1/object/public/fleet-images/1771265985707-r90mxbndiy.webp"
+      ]
+    },
+    // Gale Yachting (Michael), 12 Dec 2026: 10% commission, markup allowed. Sold at Gale's public rate + 5%,
+    // so we keep about 15% like Tatou and Pacha. net = Gale's rate minus our 10%.
+    "rock-stars": {
+      name: "Rock Stars",
+      builder: "Horizon FD92",
+      feet: 92,
+      year: 2022,
+      type: "Motor Yacht",
+      guests: 12,
+      cabins: 4,
+      net: { "4 hours": 10800, "6 hours": 12150, "8 hours": 13500 },
+      sell: { "4 hours": 12600, "6 hours": 14175, "8 hours": 15750 },
+      departure: "West Palm Beach",
+      crew: ["Captain", "Mate", "Stew"],
+      toys: ["Tender", "Floating island"],
+      summary: "A 92 ft Horizon FD Series motor yacht in West Palm Beach, with huge interior volume, a jacuzzi and decks built for entertaining.",
+      about: [
+        { p: "A 92 ft Horizon FD Series motor yacht in West Palm Beach, up to 12 guests. Her fast-displacement hull, wide beam and big windows give her the volume and light of a much larger yacht." },
+        { h: "Interior" },
+        { p: "Four en-suite staterooms, including a full-beam master, plus day heads in the salon and sky lounge for day guests." },
+        { h: "On board" },
+        { p: "Captain, mate and stew, a jacuzzi, stabilizers, Wi-Fi and Bluetooth audio, water, sodas, ice and towels, a tender and a floating island." },
+      ],
+      images: [
+        "https://qegwmcapvobkgarrlvgy.supabase.co/storage/v1/object/public/fleet-images/1772039548743-7wj1lgo35pc.png",
+        "https://qegwmcapvobkgarrlvgy.supabase.co/storage/v1/object/public/fleet-images/1772039548743-s34qn9nzzj9.png",
+        "https://qegwmcapvobkgarrlvgy.supabase.co/storage/v1/object/public/fleet-images/1772039548743-x7dogutgurc.png",
+        "https://qegwmcapvobkgarrlvgy.supabase.co/storage/v1/object/public/fleet-images/1772039548743-cc316pi8tsl.png"
       ]
     }
   }
