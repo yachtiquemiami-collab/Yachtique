@@ -201,7 +201,8 @@ function directYachts() {
   const sell = (net) => markup(net / share);
   return Object.entries(settings.direct || {}).map(([handle, c]) => {
     const net = c.net || {};
-    const durations = Object.keys(net).map((label) => ({ label, price: sell(net[label]), cost: net[label] }));
+    // sell: a fixed selling price per duration (e.g. the yacht's own public rate), used instead of the margin
+    const durations = Object.keys(net).map((label) => ({ label, price: c.sell && c.sell[label] != null ? c.sell[label] : sell(net[label]), cost: net[label] }));
     const weekNet = c.netWeekday || null;
     const weekday = weekNet ? Object.fromEntries(Object.keys(weekNet).map((l) => [l, sell(weekNet[l])])) : null;
     const prices = Object.fromEntries(durations.map((d) => [d.label, d.price]));
