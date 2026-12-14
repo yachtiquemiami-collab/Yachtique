@@ -35,7 +35,7 @@ export default {
   roundTo: 5,
   brokerShare: 0.85,
   brokerListedOnly: true,
-  featured: ["aqua-life", "bimini-blue", "sea-suite", "dont-tell-mom", "orca", "makebighappen"],
+  featured: ["matrix", "aqua-life", "bimini-blue", "sea-suite", "dont-tell-mom", "orca", "makebighappen"],
   hide: [],
   priceOverrides: {},
   // One short line under the model on each fleet card: [English, Spanish]. Direct yachts can also set tagline/taglineEs.
@@ -103,6 +103,54 @@ export default {
   },
   direct: {
     // Owner's WhatsApp listing ("Horizon FD90 Aston Martin"), 19 Nov 2026. Net broker prices, gratuity included.
+    // Direct from owner Sabah (@matrix_yacht), 14 Dec 2026: NET broker pricing, fuel included for Miami day
+    // charters at ideal speed. Calendar coming; booked in the Bahamas 24 Dec 2026 - 5 Jan 2027.
+    "matrix": {
+      name: "Matrix",
+      builder: "Baglietto",
+      feet: 135,
+      type: "Super Yacht",
+      guests: 13,
+      tagline: "Coconut Grove · Sauna · Underwater scooters · Crew of 4",
+      taglineEs: "Coconut Grove · Sauna · Scooters submarinos · 4 tripulantes",
+      net: { "4 hours": 8000, "6 hours": 11000, "8 hours": 14000 },
+      departure: "Grove Harbour Marina (Coconut Grove)",
+      crew: ["Captain", "Mate", "Stew/Mate", "Stew"],
+      toys: ["4 Sublue Vapor Jet underwater scooters", "3 paddleboards", "Snorkeling gear and fins", "Fiesta Island 8-person inflatable"],
+      rules: ["No smoking", "No red wine", "No pets"],
+      // Dates the yacht is away, until the owner's live calendar is connected: [first day, last day]
+      blocked: [["2026-12-24", "2027-01-05"]],
+      summary: "Matrix is a one-of-one 135 ft Baglietto superyacht departing from Grove Harbour Marina in Coconut Grove, with a sauna on board, underwater scooters and a crew of four.",
+      about: [
+        { p: "Matrix is a one-of-one 135 ft Baglietto superyacht departing from Grove Harbour Marina in Coconut Grove. Up to 13 guests, with a crew of four: captain, mate, stew/mate and stew. Fuel is included for Miami day charters." },
+        { h: "Deck spaces" },
+        { p: "A shaded flybridge lounge with sunpads, an outdoor dining table and an aft deck with sunpads right on the water." },
+        { h: "Interior" },
+        { p: "A wide main salon with wraparound sofas and windows on the bay, a round glass dining room, and en-suite cabins finished in warm wood." },
+        { h: "Wellness" },
+        { p: "A sauna on board: steam, then jump in the bay." },
+        { h: "Water toys" },
+        { p: "Four Sublue Vapor Jet underwater scooters, three paddleboards, snorkeling gear and fins, and an 8-person Fiesta Island inflatable." },
+        { h: "On board" },
+        { p: "No smoking, no red wine and no pets." },
+      ],
+      images: [
+        "/assets/img/fleet/matrix/matrix-01.jpg",
+        "/assets/img/fleet/matrix/matrix-02.jpg",
+        "/assets/img/fleet/matrix/matrix-03.jpg",
+        "/assets/img/fleet/matrix/matrix-04.jpg",
+        "/assets/img/fleet/matrix/matrix-05.jpg",
+        "/assets/img/fleet/matrix/matrix-06.jpg",
+        "/assets/img/fleet/matrix/matrix-07.jpg",
+        "/assets/img/fleet/matrix/matrix-08.jpg",
+        "/assets/img/fleet/matrix/matrix-09.jpg",
+        "/assets/img/fleet/matrix/matrix-10.jpg",
+        "/assets/img/fleet/matrix/matrix-11.jpg",
+        "/assets/img/fleet/matrix/matrix-12.jpg",
+        "/assets/img/fleet/matrix/matrix-13.jpg",
+        "/assets/img/fleet/matrix/matrix-14.jpg",
+      ]
+    },
     "aqua-life": {
       name: "Aqua Life",
       builder: "Horizon FD90 Sky Lounge",

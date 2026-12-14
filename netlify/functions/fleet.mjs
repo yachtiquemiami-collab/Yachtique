@@ -38,6 +38,19 @@ export default async (req) => {
         y.busy = kept ? cal2.busy : null;
         // Partly booked days: when the yacht is taken, as [from, to] minutes after midnight in Miami
         y.busyHours = kept ? cal2.hours : null;
+        // Dates set by hand in fleet-config ("blocked"), e.g. while the owner's calendar isn't connected yet
+        if (y.blocked) {
+          const today = nyDate(new Date());
+          const limit = nyDate(new Date(Date.now() + DAYS_AHEAD * 864e5));
+          for (const [a, b] of y.blocked) {
+            for (let d = a; d <= b; d = addDays(d, 1)) {
+              if (d < today || d > limit) continue;
+              y.busy = y.busy || {};
+              y.busy[d] = "full";
+            }
+          }
+        }
+        delete y.blocked;
       })
     );
 
@@ -241,6 +254,7 @@ function directYachts() {
       direct: true,
       calendar: c.calendar || null,
       calendarMatch: c.calendarMatch || null,
+      blocked: c.blocked || null,
     };
   }).filter((y) => y.name && y.durations.length);
 }
