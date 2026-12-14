@@ -47,6 +47,11 @@ export default async (req) => {
       (y.departures || []).forEach((p) => { delete p.costs; });
       delete y.weekdayCosts;
     });
+    // One-line card taglines (fleet-config.mjs "taglines"): [English, Spanish]
+    yachts.forEach((y) => {
+      const tl = (settings.taglines || {})[y.handle];
+      if (tl) { y.tagline = tl[0]; y.taglineEs = tl[1] || ""; }
+    });
     yachts.sort((a, b) => a.feet - b.feet || a.from - b.from);
     const featured = settings.featured || [];
     yachts.forEach((y) => { y.featured = featured.indexOf(y.handle); });
