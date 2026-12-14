@@ -210,6 +210,7 @@ var REVIEWS = [];
         fillStats();
         prefillShortlist();
         restoreScroll();
+        openFromLink();
       })
       .catch(function () {
         grid.innerHTML = '<p class="fleet__status">' + t("m.error", 'Our fleet list is being updated. <a href="#contact">Tell us your plans</a> and we\'ll send you the best options for your date.') + "</p>";
@@ -484,6 +485,20 @@ var REVIEWS = [];
   };
   var occ = OCC[params.get("occasion")];
   if (occ && message && !message.value) message.value = t("m.occasion", "Occasion") + ": " + occ[yq.lang() === "es" ? 1 : 0] + ". ";
+  // A link straight to one yacht (?yacht=matrix), e.g. from an Instagram story: scroll to the fleet and open it
+  function openFromLink() {
+    var h = (params.get("yacht") || "").toLowerCase();
+    if (!h) return;
+    for (var i = 0; i < fleet.length; i++) {
+      if (fleet[i].handle === h) {
+        var sec = document.getElementById("fleet");
+        if (sec) sec.scrollIntoView();
+        yq.track("yacht_link", { y: h });
+        openYacht(i);
+        return;
+      }
+    }
+  }
   function prefillShortlist() {
     var hs = (params.get("shortlist") || "").split(",").filter(Boolean);
     if (!hs.length || !message || message.value) return;
