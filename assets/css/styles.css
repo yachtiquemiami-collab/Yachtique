@@ -194,6 +194,7 @@ p { margin: 0 0 1em; }
 .yacht__rates b { font-family: var(--serif); font-size: 18px; font-weight: 600; color: var(--white); white-space: nowrap; }
 .yacht__price b { font-family: var(--serif); font-size: 22px; font-weight: 400; color: var(--white); }
 .yacht__model { color: var(--muted); font-size: 14px; margin: 0; }
+.yacht__tag { color: var(--gold-light); font-size: 12px; letter-spacing: .06em; margin: 6px 0 0; }
 .yacht__row--foot { margin-top: 10px; align-items: center; }
 .yacht__link { font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--gold-light); }
 .yacht__link:hover { color: var(--white); }

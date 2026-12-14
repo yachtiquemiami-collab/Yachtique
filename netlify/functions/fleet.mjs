@@ -216,6 +216,8 @@ function directYachts() {
       type: c.type || "Motor Yacht",
       guests: c.guests || null,
       summary: c.summary || "",
+      tagline: c.tagline || "",
+      taglineEs: c.taglineEs || "",
       about: c.about || [],
       images: (c.images || []).slice(0, 14),
       durations,

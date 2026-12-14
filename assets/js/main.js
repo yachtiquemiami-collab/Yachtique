@@ -74,6 +74,8 @@ var REVIEWS = [];
         '<div class="yacht__body">' +
           '<div class="yacht__row"><h3><a href="/yachts/' + esc(y.handle) + '">' + esc(y.name) + "</a></h3></div>" +
           '<p class="yacht__model">' + esc(bits.join(" · ")) + "</p>" +
+          // Optional one-liner (location and what's special), set per yacht in fleet-config
+          ((yq.lang() === "es" && y.taglineEs) || y.tagline ? '<p class="yacht__tag">' + esc((yq.lang() === "es" && y.taglineEs) || y.tagline) + "</p>" : "") +
           // The first three durations side by side, cheapest marina
           '<ul class="yacht__rates">' + y.durations.slice(0, 3).map(function (d) {
             return "<li><span>" + esc(yq.dur(shortDur(d.label))) + "</span><b>" + money(d.price) + "</b></li>";
