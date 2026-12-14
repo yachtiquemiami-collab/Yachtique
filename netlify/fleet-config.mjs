@@ -81,6 +81,9 @@ export default {
       year: 2021,
       type: "Motor Yacht",
       guests: 13,
+      // One short line on the fleet card, so clients see why it differs from similar yachts
+      tagline: "Downtown Miami · 2 Seabobs + jet ski · Gratuity included",
+      taglineEs: "Downtown Miami · 2 Seabobs + moto acuática · Propina incluida",
       net: { "4 hours": 6000, "6 hours": 8000, "8 hours": 10000 },
       netWeekday: { "4 hours": 5500, "6 hours": 7500, "8 hours": 9000 },
       gratuityIncluded: true,
@@ -188,6 +191,8 @@ export default {
       type: "Motor Yacht",
       guests: 12,
       cabins: 4,
+      tagline: "West Palm Beach · Jacuzzi · 4 cabins · Crew of 3",
+      taglineEs: "West Palm Beach · Jacuzzi · 4 camarotes · 3 tripulantes",
       net: { "4 hours": 10800, "6 hours": 12150, "8 hours": 13500 },
       sell: { "4 hours": 12600, "6 hours": 14175, "8 hours": 15750 },
       departure: "West Palm Beach",
