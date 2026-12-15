@@ -10,6 +10,8 @@
 //
 //   a=zelle                                     -> the client paid by Zelle: one confirm button marks the row Paid
 //        and sends the same emails as a card payment (price and gratuity asked first if there isn't a total yet).
+//   a=review                                    -> after the charter ("How did it go?" email): one confirm button emails the
+//        client the Google review link. Opening never sends anything; it's sent only once per charter.
 //   a=extok | a=extno                           -> the client asked for more time on board (extend.mjs) and Stripe holds the
 //        amount: Confirm charges the hold, Not possible releases it. The Sheet emails the client either way.
 //
@@ -38,7 +40,7 @@ export default async (req) => {
     const q = new URL(req.url).searchParams;
     ref = String(q.get("ref") || ""); a = String(q.get("a") || ""); t = String(q.get("t") || "");
   }
-  if (!RX_REF.test(ref) || !["accept", "decline", "zelle", "extok", "extno", "edit"].includes(a) || !tokenOk(ref, t, secret)) {
+  if (!RX_REF.test(ref) || !["accept", "decline", "zelle", "extok", "extno", "edit", "review"].includes(a) || !tokenOk(ref, t, secret)) {
     return page("Link not valid", `<h1>This link is not valid</h1><p>Open the inquiry from the email again, or change its Status in the Enquiries sheet.</p>`, 403);
   }
 
@@ -48,6 +50,7 @@ export default async (req) => {
     const q = r.enquiry;
     if (a === "zelle") return zellePage(q, t, Number(r.taxRate) || 0, r.taxGratuity, await sitePrice(req, q), Number(r.serviceFee) || 0);
     if (a === "extok" || a === "extno") return extensionPage(q, a, t);
+    if (a === "review") return reviewPage(q, t);
     // Edit price or discount: an accepted quote the client hasn't paid yet
     const edit = a === "edit";
     if (edit && !(/^accepted$/i.test(q.status) && q.total > 0)) return page(q.status, decided(q, true, false, t));
@@ -113,6 +116,12 @@ export default async (req) => {
       </form>
       ${addPrice || edit ? "" : `<p class="dswitch"><a href="?ref=${encodeURIComponent(ref)}&a=${accept ? "decline" : "accept"}&t=${encodeURIComponent(t)}">${accept ? "Decline instead" : "Accept instead"}</a></p>`}
       ${accept ? priceScript() : ""}`);
+  }
+
+  if (a === "review") {
+    const v = await sheet({ type: "review", ref }).catch(() => null);
+    if (!v || !v.ok) return page("Not sent", `<h1>That didn't go through</h1><p class="dnote">${v && /^status/.test(v.error || "") ? `${esc(ref)} is ${esc(v.error.slice(7))}, not Paid, so no review request was sent.` : "Nothing was sent. Try again in a minute."}</p>`, 502);
+    return page("Review request", reviewDone(v.enquiry, v.already, v.emailed, v.reviewUrl));
   }
 
   if (a === "extok" || a === "extno") {
@@ -280,6 +289,37 @@ function extensionPage(q, a, t) {
         <button type="submit" class="btn ${ok ? "btn--gold" : "btn--decline"} btn--block">${ok ? `Confirm and charge ${esc(last.amount)}` : "Release the hold"}</button>
       </form>
       <p class="dswitch"><a href="/api/decide?ref=${encodeURIComponent(q.ref)}&a=${ok ? "extno" : "extok"}&t=${encodeURIComponent(t)}">${ok ? "Not possible instead" : "Confirm instead"}</a></p>`);
+}
+
+// After the charter: "Everything went smoothly?" and one button that emails the client the Google review link
+function reviewPage(q, t) {
+  const name = esc(first(q) || "the client");
+  if ((q.sent || []).includes("review")) return page("Already sent", reviewDone(q, true, false, ""));
+  if (!/^(paid|booked)$/i.test(q.status)) return page(q.status, `<p class="eyebrow">${esc(q.ref)} · Review</p><h1>${esc(q.ref)} is ${esc(String(q.status).toLowerCase())}</h1><p class="dnote">Review requests go only to paid charters.</p>`);
+  return page("Ask for a review", `
+      <p class="eyebrow">${esc(q.ref)} · After the charter</p>
+      <h1>Did everything go smoothly with ${name}?</h1>
+      ${summary(q)}
+      <form method="POST" action="/api/decide" class="form dform">
+        <input type="hidden" name="ref" value="${esc(q.ref)}"><input type="hidden" name="a" value="review"><input type="hidden" name="t" value="${esc(t)}">
+        <p class="dnote">${name} gets a thank-you email${q.lang === "es" ? " in Spanish" : ""} with a button that opens our Google review, ready to write. It's sent once.</p>
+        <button type="submit" class="btn btn--gold btn--block">Yes, send the review request</button>
+      </form>
+      <p class="dswitch">Something went wrong? Just close this page: nothing is sent.</p>`);
+}
+
+function reviewDone(q, already, emailed, url) {
+  const name = first(q) || "the client";
+  const phone = String(q.phone || "").replace(/\D/g, "");
+  const msg = q.lang === "es"
+    ? `Hola ${first(q)}, gracias por navegar con Yachtique. Si tiene un minuto, una breve reseña en Google nos ayudaría mucho: ${url}`
+    : `Hi ${first(q)}, thank you for sailing with Yachtique! If you have a minute, a short Google review would mean a lot to us: ${url}`;
+  return `
+      <p class="eyebrow">${esc(q.ref)} · Review</p>
+      <div class="dicon is-ok">✓</div>
+      <h1>${already ? "Already sent" : emailed ? "Review request sent" : "No email on file"}</h1>
+      <p class="dnote">${already ? `${esc(name)} already got the review request. Nothing was sent again.` : emailed ? `${esc(name)} has been emailed the link to our Google review.` : `${esc(name)} has no valid email address. Send the review link on WhatsApp.`} A WhatsApp nudge gets the most reviews.</p>
+      ${phone && url ? `<a class="btn btn--wa btn--block" href="https://wa.me/${phone}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#icon-wa"/></svg>Send it on WhatsApp too</a>` : ""}`;
 }
 
 function zelleUrl(ref, t) { return `/api/decide?ref=${encodeURIComponent(ref)}&a=zelle&t=${encodeURIComponent(t)}`; }

@@ -133,6 +133,7 @@ function doPost(e) {
     if (body.type === "partner") return json(savePartner(body.partner || {}));
     if (body.type === "partnerlookup") { const pl = findPartner(String(body.code || "")); return json(pl ? { ok: true, partner: pl } : { ok: false, error: "not found" }); }
     if (body.type === "partnerapprove") return json(approvePartner(String(body.code || "")));
+    if (body.type === "review") return json(sendReviewRequest(String(body.ref || "")));
     if (body.type === "paid") return json(markPaid(String(body.ref || ""), Number(body.amount) || 0, String(body.payment || "")));
     if (body.type !== "enquiry") return json({ ok: false, error: "unknown type" });
 
@@ -268,6 +269,7 @@ function findEnquiry(ref) {
         discount: Number(v[COL.DISCOUNT - 1]) || 0, fee: Number(v[COL.FEE - 1]) || 0,
         extraItems: items, extrasTotal: extrasSum(items),
         partner: String(v[COL.PARTNER - 1] || "").trim().toLowerCase(), commission: Number(v[COL.COMM - 1]) || 0,
+        sent: String(v[COL.SENT - 1] || "").split(/\s*,\s*/).filter(Boolean),
       } };
     }
   }
@@ -1133,7 +1135,9 @@ function sendClientDeclined(q) {
    Rows whose name starts with TEST are left out of the summary. */
 
 const TZ = "America/New_York";
-const REVIEW_URL = "";   // Google review link for Yachtique. Review requests start the day after a charter once this is filled in.
+// Google review link for the Yachtique listing with the reviews (Place ID ChIJIQ3k2HnaIEsRBS-TFUFR38c).
+// After a charter Nektarios gets "How did it go?"; the client gets the review email only when he confirms it went well.
+const REVIEW_URL = "https://search.google.com/local/writereview?placeid=ChIJIQ3k2HnaIEsRBS-TFUFR38c";
 const RULES = {
   en: [["Arrive 15 minutes early.", "Your time starts at the booked departure time."], ["No red wine or glass on board.", "Spirits, beer and white wine are welcome; guests must be 21 or older to drink."],
     ["No smoking.", "Vapes only if the captain allows it."], ["Children under 13", "wear a life jacket while the yacht is moving."]],
@@ -1325,11 +1329,45 @@ function runAutomations(q, now, daytime) {
     }
   }
 
-  // The day after: review request (only once REVIEW_URL is set)
-  if (REVIEW_URL && d <= -1 && d >= -3 && !has("review") && daytime) {
-    sendClientReview(q);
-    markSent(q, "review");
+  // After the charter: ask Nektarios how it went. The client gets the review request only when he taps
+  // "Everything went smoothly" (yachtique.co/api/decide?a=review). About an hour after the end when the start time
+  // and duration are known, otherwise the next morning; never late at night.
+  const hour = Number(Utilities.formatDate(now, TZ, "H"));
+  const endMins = startAt && hrs > 0 ? startAt[0] * 60 + startAt[1] + hrs * 60 : null;
+  const over = d <= -1 || (d === 0 && endMins !== null && endMins < 24 * 60 && mins >= endMins + 45);
+  if (REVIEW_URL && over && d >= -4 && !has("review") && !has("reviewask") && hour >= 9 && hour < 22) {
+    sendOwnerReviewAsk(q);
+    markSent(q, "reviewask");
   }
+}
+
+/** "How did it go?" to Yachtique after a charter, with the one-tap review request. */
+function sendOwnerReviewAsk(q) {
+  const phone = String(q.phone || "").replace(/\D/g, ""), first = firstName(q);
+  const wa = (q.lang === "es" ? "Hola " + first + ", gracias por navegar con Yachtique. Si tiene un minuto, una breve reseña en Google nos ayudaría mucho: "
+    : "Hi " + first + ", thank you for sailing with Yachtique! If you have a minute, a short Google review would mean a lot to us: ") + REVIEW_URL;
+  const inner = eyebrow("Charter over &middot; " + esc(q.ref)) + heading("How did it go with " + esc(first || "the client") + "?") +
+    para("If everything went smoothly, tap the button and " + esc(first || "the client") + " gets a thank-you email" + (q.lang === "es" ? " in Spanish" : "") +
+      " with a link straight to our Google review. If something went wrong, don't tap it: nothing is sent.", "margin-bottom:22px") + rule() + factsBox(q) +
+    buttons(button(decideUrl(q.ref, "review"), "Everything went smoothly", true)) +
+    (phone ? buttons(button("https://wa.me/" + phone + "?text=" + encodeURIComponent(wa), "Or send the review link on WhatsApp", false)) : "");
+  sendAlert({ name: "Yachtique", subject: q.ref + " · How did it go? · " + (q.name || "client") + " · " + prettyDate(q.date),
+    htmlBody: layout("Did everything go smoothly? One tap sends the review request.", inner),
+    body: "How did the charter go (" + q.ref + ")? If everything went smoothly: " + decideUrl(q.ref, "review") }, OWNER_EMAIL, "");
+}
+
+/** Nektarios confirmed the charter went well: email the client the Google review link, once. */
+function sendReviewRequest(ref) {
+  const f = findEnquiry(ref);
+  if (!f) return { ok: false, error: "not found" };
+  const q = f.q;
+  q.sheet = f.sheet; q.row = f.row;
+  const out = (o) => { delete q.sheet; delete q.row; o.enquiry = q; o.reviewUrl = REVIEW_URL; return o; };
+  if (!/^(paid|booked)$/i.test(q.status)) return out({ ok: false, error: "status " + q.status.toLowerCase() });
+  if (q.sent.indexOf("review") > -1) return out({ ok: true, already: true, emailed: false });
+  const emailed = sendClientReview(q);
+  markSent(q, "review");
+  return out({ ok: true, already: false, emailed: emailed });
 }
 
 function clientMail(q, subject, pre, inner, text, attachments) {
