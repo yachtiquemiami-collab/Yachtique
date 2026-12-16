@@ -215,6 +215,7 @@ var REVIEWS = [
         prefillShortlist();
         restoreScroll();
         openFromLink();
+        jumpToHash();
       })
       .catch(function () {
         grid.innerHTML = '<p class="fleet__status">' + t("m.error", 'Our fleet list is being updated. <a href="#contact">Tell us your plans</a> and we\'ll send you the best options for your date.') + "</p>";
@@ -437,6 +438,17 @@ var REVIEWS = [
   window.addEventListener("pagehide", function () {
     try { sessionStorage.setItem("yq_home", JSON.stringify({ y: window.scrollY, all: showAll })); } catch (e) {}
   });
+  // A link to a section (e.g. yachtique.co/#reviews): the fleet loads after the page, which pushes
+  // everything down, so scroll to the section again once the page has its final height
+  function jumpToHash() {
+    var nav = performance.getEntriesByType && performance.getEntriesByType("navigation")[0];
+    if ((nav && nav.type === "back_forward") || params.get("yacht")) return;
+    var id = decodeURIComponent(location.hash.slice(1));
+    var el = id && /^[\w-]+$/.test(id) && document.getElementById(id);
+    if (!el || el.hidden) return;
+    requestAnimationFrame(function () { el.scrollIntoView(); });
+  }
+
   function restoreScroll() {
     var nav = performance.getEntriesByType && performance.getEntriesByType("navigation")[0];
     if (!nav || nav.type !== "back_forward") return;
@@ -561,6 +573,7 @@ var REVIEWS = [
     }).join("");
     reviews.hidden = false;
     observe(reviews.querySelectorAll(".reveal"));
+    if (location.hash === "#reviews") jumpToHash();
   }
 
 
