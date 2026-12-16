@@ -1157,7 +1157,7 @@ const AUTO_TXT = {
     departure: "Departure", start: "Time", dayRules: "Before you go",
     daySubject: (d) => "Tomorrow: your charter details" + (d ? " for " + d : "") + " · Yachtique", dayPre: "Marina, time and what to know.",
     reviewEyebrow: "Thank you", reviewHead: (n) => "We hope you loved it" + (n ? ", " + n : "") + ".",
-    reviewP: "Thank you for sailing with Yachtique. If you have a minute, a short Google review helps other guests find us, and it means a lot to our small team.",
+    reviewP: "Thank you for sailing with Yachtique. If you have a minute, a short Google review helps other guests find us, and it means a lot to our small team. Just tap the button below. Add a few photos from your day if you can, they help more than anything.",
     reviewBtn: "Leave a review", reviewSubject: "How was your day on the water? · Yachtique", reviewPre: "A minute of your time means a lot.",
     calTitle: (y) => "Yacht charter" + (y ? " · " + y : "") + " · Yachtique",
   },
@@ -1173,7 +1173,7 @@ const AUTO_TXT = {
     departure: "Salida", start: "Hora", dayRules: "Antes de ir",
     daySubject: (d) => "Mañana: los detalles de su alquiler" + (d ? " del " + d : "") + " · Yachtique", dayPre: "Marina, hora y lo que debe saber.",
     reviewEyebrow: "Gracias", reviewHead: (n) => "Esperamos que lo haya disfrutado" + (n ? ", " + n : "") + ".",
-    reviewP: "Gracias por navegar con Yachtique. Si tiene un minuto, una breve reseña en Google ayuda a otros huéspedes a encontrarnos y significa mucho para nuestro pequeño equipo.",
+    reviewP: "Gracias por navegar con Yachtique. Si tiene un minuto, una breve reseña en Google ayuda a otros huéspedes a encontrarnos y significa mucho para nuestro pequeño equipo. Solo toque el botón de abajo. Si puede, añada algunas fotos de su día, ayudan más que nada.",
     reviewBtn: "Dejar una reseña", reviewSubject: "¿Qué tal su día en el agua? · Yachtique", reviewPre: "Un minuto de su tiempo significa mucho.",
     calTitle: (y) => "Alquiler de yate" + (y ? " · " + y : "") + " · Yachtique",
   },
@@ -1344,8 +1344,8 @@ function runAutomations(q, now, daytime) {
 /** "How did it go?" to Yachtique after a charter, with the one-tap review request. */
 function sendOwnerReviewAsk(q) {
   const phone = String(q.phone || "").replace(/\D/g, ""), first = firstName(q);
-  const wa = (q.lang === "es" ? "Hola " + first + ", gracias por navegar con Yachtique. Si tiene un minuto, una breve reseña en Google nos ayudaría mucho: "
-    : "Hi " + first + ", thank you for sailing with Yachtique! If you have a minute, a short Google review would mean a lot to us: ") + REVIEW_URL;
+  const wa = (q.lang === "es" ? "Hola " + first + ", gracias por navegar con Yachtique. Si tiene un minuto, una breve reseña en Google (con una o dos fotos) nos ayudaría mucho: "
+    : "Hi " + first + ", thank you for sailing with Yachtique! If you have a minute, a short Google review (with a photo or two) would mean a lot to us: ") + REVIEW_URL;
   const inner = eyebrow("Charter over &middot; " + esc(q.ref)) + heading("How did it go with " + esc(first || "the client") + "?") +
     para("If everything went smoothly, tap the button and " + esc(first || "the client") + " gets a thank-you email" + (q.lang === "es" ? " in Spanish" : "") +
       " with a link straight to our Google review. If something went wrong, don't tap it: nothing is sent.", "margin-bottom:22px") + rule() + factsBox(q) +
