@@ -407,6 +407,7 @@ p { margin: 0 0 1em; }
 /* Reviews */
 .reviews { background: var(--navy-2); }
 .reviews[hidden] { display: none; }
+.reviews__more { text-align: center; margin-top: 44px; }
 .reviews__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
 .review { margin: 0; padding: 36px 32px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--navy); display: flex; flex-direction: column; justify-content: space-between; gap: 26px; }
 .review blockquote { margin: 0; font-family: var(--serif); font-size: 22px; line-height: 1.4; color: var(--white); }
