@@ -4,7 +4,11 @@ var WHATSAPP_NUMBER = "13058124721";
 // Guest reviews shown on the home page. Only add real reviews, with the guest's permission.
 // The section stays hidden while this list is empty. Example:
 //   { quote: "Best day of our trip...", name: "Sarah M.", occasion: "Birthday, 70ft Azimut" },
-var REVIEWS = [];
+var REVIEWS = [
+  { quote: "Yachtique stands out for its personal approach and local knowledge of Miami. It's great to work directly with a broker who understands the boats, the captains, and the city.", name: "Tomas A.", occasion: "Google review" },
+  { quote: "Amazing service, beautiful yachts, and an unforgettable experience! Highly recommend! The Greek guy was very hospitable!", name: "Milos R.", occasion: "Google review" },
+  { quote: "Best yacht rental company in town. Process was smooth and enjoyed the boat and service.", name: "Dylan S.", occasion: "Google review" }
+];
 
 (function () {
   // Language helpers from /assets/js/core.js (English when core.js is missing)
