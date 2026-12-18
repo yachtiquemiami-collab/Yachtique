@@ -65,7 +65,8 @@ export default async (req) => {
       const tl = (settings.taglines || {})[y.handle];
       if (tl) { y.tagline = tl[0]; y.taglineEs = tl[1] || ""; }
     });
-    yachts.sort((a, b) => a.feet - b.feet || a.from - b.from);
+    // Always lowest starting price to highest (then smaller first on a tie)
+    yachts.sort((a, b) => a.from - b.from || a.feet - b.feet);
     const featured = settings.featured || [];
     yachts.forEach((y) => { y.featured = featured.indexOf(y.handle); });
 

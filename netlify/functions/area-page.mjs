@@ -13,7 +13,7 @@ export default async (req, context) => {
     return html(page({ title: "Yachtique", body: unavailable(), canonical: `${SITE}/yacht-charter/${slug}` }), 503, "no-store");
   }
 
-  const yachts = yachtsIn(fleet, area).sort((a, b) => a.feet - b.feet);
+  const yachts = yachtsIn(fleet, area).sort((a, b) => a.from - b.from || a.feet - b.feet);
   const from = yachts.length ? Math.min(...yachts.map((y) => y.from)) : 0;
   // Header photo: a featured yacht that really departs from this area, else any yacht that does
   const local = yachts.filter((y) => (y.locations || []).some((l) => area.match.test(l)));
