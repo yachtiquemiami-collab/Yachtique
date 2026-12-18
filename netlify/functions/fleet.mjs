@@ -204,9 +204,9 @@ function brokerCost(price) {
   return Math.round(price * (settings.brokerShare || 0.85) * 100) / 100;
 }
 
-function markup(price) {
+function markup(price, rate) {
   const step = settings.roundTo || 1;
-  return Math.ceil((price * (1 + (settings.markup || 0))) / step) * step;
+  return Math.ceil((price * (1 + (rate != null ? rate : settings.markup || 0))) / step) * step;
 }
 
 // ---------- Yachts straight from their owner ----------
@@ -216,8 +216,9 @@ function markup(price) {
 // so a net price sells at net ÷ brokerShare × (1 + markup), rounded up the same way.
 function directYachts() {
   const share = settings.brokerShare || 0.85;
-  const sell = (net) => markup(net / share);
   return Object.entries(settings.direct || {}).map(([handle, c]) => {
+    // A yacht can set its own markup (e.g. 0.15) instead of the fleet-wide one
+    const sell = (n) => markup(n / share, c.markup);
     const net = c.net || {};
     // sell: a fixed selling price per duration (e.g. the yacht's own public rate), used instead of the margin
     const durations = Object.keys(net).map((label) => ({ label, price: c.sell && c.sell[label] != null ? c.sell[label] : sell(net[label]), cost: net[label] }));
@@ -297,11 +298,54 @@ async function fetchBrokerCards() {
 // Only dates are read from the calendar. Event titles are only checked against `match` (a calendar that
 // holds several boats: only events naming this yacht count) and are never stored or shown.
 async function fetchBusy(calendarId, match) {
+  // Calendar.online public calendars: "calendar.online:<id from the share link>"
+  if (String(calendarId).startsWith("calendar.online:")) return fetchCalendarOnline(calendarId.slice(16), match);
   const url = `https://calendar.google.com/calendar/ical/${encodeURIComponent(calendarId)}/public/basic.ics`;
   try {
     const res = await fetch(url, { signal: AbortSignal.timeout(8000) });
     if (!res.ok) return null;
     return parseIcs(await res.text(), match);
+  } catch {
+    return null;
+  }
+}
+
+// Calendar.online's public JSON feed (what its share page loads). Times are Miami wall clock.
+async function fetchCalendarOnline(id, match) {
+  const words = Array.isArray(match) && match.length ? match.map((w) => String(w).toLowerCase()) : null;
+  const today = nyDate(new Date());
+  const limit = nyDate(new Date(Date.now() + DAYS_AHEAD * 864e5));
+  const q = new URLSearchParams({ timeZone: TZ, startDate: `${today} 00:00:00`, endDate: `${addDays(limit, 1)} 00:00:00`, capabilityId: id });
+  try {
+    const res = await fetch(`https://api.calendar.online/event?${q}`, { signal: AbortSignal.timeout(8000) });
+    if (!res.ok) return null;
+    const events = await res.json();
+    if (!Array.isArray(events)) return null;
+    const busy = {}, hours = {};
+    const mark = (day, kind, from, to) => {
+      if (day < today || day > limit) return;
+      if (busy[day] !== "full") busy[day] = kind;
+      if (kind === "partial" && from != null) (hours[day] = hours[day] || []).push([from, to]);
+    };
+    const pt = (v) => {
+      const [, y, mo, d, h, mi] = String(v).match(/(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2})/) || [];
+      return y ? { day: `${y}-${mo}-${d}`, t: Date.UTC(+y, mo - 1, +d, +h, +mi) } : null;
+    };
+    for (const e of events) {
+      if (words && !words.some((w) => String(e.title || "").toLowerCase().includes(w))) continue;
+      const start = pt(e.start_date), end = pt(e.end_date);
+      if (!start) continue;
+      if (e.wholeDay) {
+        // End is the last day itself, or midnight after it
+        const last = end ? (end.t % 864e5 === 0 && end.day > start.day ? addDays(end.day, -1) : end.day) : start.day;
+        addEvent({ start: { allDay: true, day: start.day }, end: { allDay: true, day: addDays(last, 1) } }, mark);
+      } else addEvent({ start, end }, mark);
+    }
+    for (const day of Object.keys(hours)) {
+      if (busy[day] !== "partial") delete hours[day];
+      else hours[day].sort((a, b) => a[0] - b[0]);
+    }
+    return { busy, hours };
   } catch {
     return null;
   }

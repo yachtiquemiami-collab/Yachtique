@@ -35,7 +35,7 @@ export default {
   roundTo: 5,
   brokerShare: 0.85,
   brokerListedOnly: true,
-  featured: ["matrix", "aqua-life", "bimini-blue", "sea-suite", "dont-tell-mom", "orca", "makebighappen"],
+  featured: ["prestige-58", "matrix", "aqua-life", "bimini-blue", "sea-suite", "dont-tell-mom", "orca", "makebighappen"],
   hide: [],
   priceOverrides: {},
   // One short line under the model on each fleet card: [English, Spanish]. Direct yachts can also set tagline/taglineEs.
@@ -102,6 +102,55 @@ export default {
     "carpediem2": "f624bde7ca48e3205cf6f632cc3d2850a4eefd748e041893bef159ec8a6cabc2@group.calendar.google.com"
   },
   direct: {
+    // Miami Boat Rent, 17 Dec 2026 (seen in person). NET broker rates (low season, may change in February);
+    // $100 off Monday–Thursday. Gratuity not included. $300 refundable damage deposit.
+    "prestige-58": {
+      name: "Prestige 58",
+      builder: "Prestige 550 Flybridge",
+      feet: 58,
+      year: 2015,
+      type: "Flybridge Yacht",
+      guests: 13,
+      cabins: 3,
+      tagline: "Downtown Miami · Refit 2024 · Floating pool + paddleboard",
+      taglineEs: "Downtown Miami · Renovado en 2024 · Piscina flotante + paddleboard",
+      // Lower margin on purpose (user, 18 Dec 2026): 15% markup instead of 20%, to push volume with Miami Boat Rent
+      markup: 0.15,
+      net: { "4 hours": 1650, "6 hours": 2250, "8 hours": 3050 },
+      netWeekday: { "4 hours": 1550, "6 hours": 2150, "8 hours": 2950 },
+      departure: "Venetian Marina (Downtown Miami)",
+      crew: ["Captain", "Mate"],
+      toys: ["Inflatable floating pool", "Paddleboard"],
+      rules: ["$300 refundable damage deposit"],
+      calendar: "calendar.online:d64417749b9aa3a3ca89",
+      summary: "A 58 ft Prestige flybridge yacht, refitted in 2024, departing from Downtown Miami on the Venetian Causeway. Up to 13 guests, three cabins and a floating pool for swim stops.",
+      about: [
+        { p: "A 58 ft Prestige flybridge yacht, built in 2015 and refitted in 2024, departing from Downtown Miami on the Venetian Causeway. Up to 13 guests. We went to see her in person before adding her to the fleet." },
+        { h: "Deck spaces" },
+        { p: "A big flybridge with a sunpad and lounge seating, a shaded aft deck with an outdoor dining table, and walkaround side decks to the bow." },
+        { h: "Interior" },
+        { p: "A bright salon with wraparound windows, a full-beam master cabin, a VIP cabin and a twin cabin, finished in warm wood." },
+        { h: "On the water" },
+        { p: "An inflatable floating pool and a paddleboard for swim stops at the sandbar or off Star Island." },
+        { h: "On board" },
+        { p: "Water, sparkling water and sodas included. Gratuity is not included. A $300 refundable damage deposit applies." },
+      ],
+      // Pro photos from Miami Boat Rent's Drive folder ("Prestige 550 / ready"), saved to our own site
+      images: [
+        "/assets/img/fleet/prestige-58/prestige-58-01.jpg",
+        "/assets/img/fleet/prestige-58/prestige-58-02.jpg",
+        "/assets/img/fleet/prestige-58/prestige-58-03.jpg",
+        "/assets/img/fleet/prestige-58/prestige-58-04.jpg",
+        "/assets/img/fleet/prestige-58/prestige-58-05.jpg",
+        "/assets/img/fleet/prestige-58/prestige-58-06.jpg",
+        "/assets/img/fleet/prestige-58/prestige-58-07.jpg",
+        "/assets/img/fleet/prestige-58/prestige-58-08.jpg",
+        "/assets/img/fleet/prestige-58/prestige-58-09.jpg",
+        "/assets/img/fleet/prestige-58/prestige-58-10.jpg",
+        "/assets/img/fleet/prestige-58/prestige-58-11.jpg",
+        "/assets/img/fleet/prestige-58/prestige-58-12.jpg"
+      ]
+    },
     // Owner's WhatsApp listing ("Horizon FD90 Aston Martin"), 19 Nov 2026. Net broker prices, gratuity included.
     // Direct from owner Sabah (@matrix_yacht), 14 Dec 2026: NET broker pricing, fuel included for Miami day
     // charters at ideal speed. Calendar coming; booked in the Bahamas 24 Dec 2026 - 5 Jan 2027.
