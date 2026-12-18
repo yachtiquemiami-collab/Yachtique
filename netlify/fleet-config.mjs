@@ -105,7 +105,7 @@ export default {
     // Miami Boat Rent, 17 Dec 2026 (seen in person). NET broker rates (low season, may change in February);
     // $100 off Monday–Thursday. Gratuity not included. $300 refundable damage deposit.
     "prestige-58": {
-      name: "Prestige 58",
+      name: "Jack Trenton",
       builder: "Prestige 550 Flybridge",
       feet: 58,
       year: 2015,
