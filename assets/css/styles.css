@@ -406,6 +406,11 @@ p { margin: 0 0 1em; }
 
 /* Reviews */
 .reviews { background: var(--navy-2); }
+/* Google rating line (hero + contact) */
+.trust { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; letter-spacing: .02em; color: var(--text); text-decoration: none; margin: -14px 0 26px; opacity: .92; }
+.trust:hover { opacity: 1; text-decoration: underline; text-underline-offset: 3px; }
+.trust__stars { color: var(--gold, #d6b26c); letter-spacing: 2px; font-size: 15px; }
+.trust--contact { margin: 4px 0 22px; }
 .reviews[hidden] { display: none; }
 .reviews__more { text-align: center; margin-top: 44px; }
 .reviews__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
