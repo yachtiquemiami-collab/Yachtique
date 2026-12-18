@@ -854,6 +854,7 @@ function layout(preheader, inner, lang) {
     '<tr><td align="center" style="padding:38px 32px 26px"><a href="' + SITE + '"><img src="' + LOGO + '" width="170" alt="Yachtique" style="display:block;width:170px;height:auto;border:0"></a></td></tr>' +
     '<tr><td class="yq-pad" style="padding:6px 40px 34px">' + inner + "</td></tr>" +
     '<tr><td align="center" style="padding:24px 32px 28px;border-top:1px solid ' + C.line + ';font-family:' + SANS + ';font-size:12px;line-height:1.9;color:' + C.muted + '">' +
+    '<div style="font-family:' + SERIF + ';font-style:italic;font-size:15px;color:' + C.gold + ';padding-bottom:8px">' + (lang === "es" ? "Su día en el agua en Miami, resuelto." : "Your Miami day on the water, handled.") + "</div>" +
     (lang === "es" ? 'Yachtique &middot; Alquiler de yates y concierge &middot; Miami, Florida<br>' : 'Yachtique &middot; Yacht charters &amp; concierge &middot; Miami, Florida<br>') +
     '<a href="' + SITE + '" style="color:' + C.gold + ';text-decoration:none">yachtique.co</a> &nbsp;&middot;&nbsp; ' +
     '<a href="https://wa.me/' + WHATSAPP + '" style="color:' + C.gold + ';text-decoration:none">+1 (305) 812-4721</a> &nbsp;&middot;&nbsp; ' +
