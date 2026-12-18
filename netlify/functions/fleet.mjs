@@ -204,9 +204,9 @@ function brokerCost(price) {
   return Math.round(price * (settings.brokerShare || 0.85) * 100) / 100;
 }
 
-function markup(price) {
+function markup(price, rate) {
   const step = settings.roundTo || 1;
-  return Math.ceil((price * (1 + (settings.markup || 0))) / step) * step;
+  return Math.ceil((price * (1 + (rate != null ? rate : settings.markup || 0))) / step) * step;
 }
 
 // ---------- Yachts straight from their owner ----------
@@ -216,8 +216,9 @@ function markup(price) {
 // so a net price sells at net ÷ brokerShare × (1 + markup), rounded up the same way.
 function directYachts() {
   const share = settings.brokerShare || 0.85;
-  const sell = (net) => markup(net / share);
   return Object.entries(settings.direct || {}).map(([handle, c]) => {
+    // A yacht can set its own markup (e.g. 0.15) instead of the fleet-wide one
+    const sell = (n) => markup(n / share, c.markup);
     const net = c.net || {};
     // sell: a fixed selling price per duration (e.g. the yacht's own public rate), used instead of the margin
     const durations = Object.keys(net).map((label) => ({ label, price: c.sell && c.sell[label] != null ? c.sell[label] : sell(net[label]), cost: net[label] }));

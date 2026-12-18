@@ -114,10 +114,12 @@ export default {
       cabins: 3,
       tagline: "Downtown Miami · Refit 2024 · Floating pool + paddleboard",
       taglineEs: "Downtown Miami · Renovado en 2024 · Piscina flotante + paddleboard",
+      // Lower margin on purpose (user, 18 Dec 2026): 15% markup instead of 20%, to push volume with Miami Boat Rent
+      markup: 0.15,
       net: { "4 hours": 1650, "6 hours": 2250, "8 hours": 3050 },
       netWeekday: { "4 hours": 1550, "6 hours": 2150, "8 hours": 2950 },
       departure: "Venetian Marina (Downtown Miami)",
-      crew: ["Captain"],
+      crew: ["Captain", "Mate"],
       toys: ["Inflatable floating pool", "Paddleboard"],
       rules: ["$300 refundable damage deposit"],
       calendar: "calendar.online:d64417749b9aa3a3ca89",
@@ -133,20 +135,20 @@ export default {
         { h: "On board" },
         { p: "Water, sparkling water and sodas included. Gratuity is not included. A $300 refundable damage deposit applies." },
       ],
-      // Pro photos from Miami Boat Rent's shared Drive folder ("Prestige 550 / ready")
+      // Pro photos from Miami Boat Rent's Drive folder ("Prestige 550 / ready"), saved to our own site
       images: [
-        "https://lh3.googleusercontent.com/d/1gq2ThQ6ysLiVWzd6gYwixu3yDNjv6hys=w2000",
-        "https://lh3.googleusercontent.com/d/16GME4_RdLvc-ldhuZ2dHZa4IYi9mLJoR=w2000",
-        "https://lh3.googleusercontent.com/d/1EtBFJlfhED8yr00HlAc31OwqpaZVduzv=w2000",
-        "https://lh3.googleusercontent.com/d/1JMqV34vj7jxWBYXHC2veloDVjJnDSV3H=w2000",
-        "https://lh3.googleusercontent.com/d/1pDBWk7AI92mcr3kMLjBl6djW6BV3hb70=w2000",
-        "https://lh3.googleusercontent.com/d/1TScdKh31SSvVJ6uN_Yy9EM60Bs_Nec5P=w2000",
-        "https://lh3.googleusercontent.com/d/1gXUs1AToZkBKHVbUJOqf-xyHUcU8-4lC=w2000",
-        "https://lh3.googleusercontent.com/d/10ieQhwi6Zzu6BG2gan10fysmSauU8HR-=w2000",
-        "https://lh3.googleusercontent.com/d/1KM6tPTZK7sLbK7pyPu559PE6Yb5dFSPu=w2000",
-        "https://lh3.googleusercontent.com/d/1V-XXAf2EJjZ45h-HxuGJHW4jjXoTqVHM=w2000",
-        "https://lh3.googleusercontent.com/d/1UtU1owpuT0JBUpnnFg5beFbAepkMbFzR=w2000",
-        "https://lh3.googleusercontent.com/d/1lXbuGCbOIYaGNky3MDqJ-UE9aD5mGdUp=w2000"
+        "/assets/img/fleet/prestige-58/prestige-58-01.jpg",
+        "/assets/img/fleet/prestige-58/prestige-58-02.jpg",
+        "/assets/img/fleet/prestige-58/prestige-58-03.jpg",
+        "/assets/img/fleet/prestige-58/prestige-58-04.jpg",
+        "/assets/img/fleet/prestige-58/prestige-58-05.jpg",
+        "/assets/img/fleet/prestige-58/prestige-58-06.jpg",
+        "/assets/img/fleet/prestige-58/prestige-58-07.jpg",
+        "/assets/img/fleet/prestige-58/prestige-58-08.jpg",
+        "/assets/img/fleet/prestige-58/prestige-58-09.jpg",
+        "/assets/img/fleet/prestige-58/prestige-58-10.jpg",
+        "/assets/img/fleet/prestige-58/prestige-58-11.jpg",
+        "/assets/img/fleet/prestige-58/prestige-58-12.jpg"
       ]
     },
     // Owner's WhatsApp listing ("Horizon FD90 Aston Martin"), 19 Nov 2026. Net broker prices, gratuity included.
