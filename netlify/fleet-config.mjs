@@ -22,6 +22,9 @@
                     Paste from YCN's WhatsApp listing; never put YCN's prices here (they're our costs).
   - calendars:      backup list of each yacht's Google Calendar. The site reads the current
                     list from YCN's broker page first and only falls back to this.
+  - promo:          a temporary lower markup for every yacht (YCN and direct), on until the end of `until`
+                    (Miami time). A yacht with its own lower markup keeps the lower of the two.
+                    Delete it, or let the date pass, to go back to normal prices.
   - direct:         yachts we get straight from their owner (not on YCN), by handle. Prices here
                     are NET (what the owner charges us). The site sells them at the same margin as
                     YCN yachts: net ÷ brokerShare × (1 + markup), rounded up like the rest.
@@ -32,6 +35,8 @@
 */
 export default {
   markup: 0.20,
+  // Holiday Week Rates (user, 20 Dec 2026): 8% instead of 20% to fill the boats Dec 21-30. NYE quotes are set by hand.
+  promo: { markup: 0.08, until: "2026-12-30" },
   roundTo: 5,
   brokerShare: 0.85,
   brokerListedOnly: true,

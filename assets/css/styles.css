@@ -410,6 +410,9 @@ p { margin: 0 0 1em; }
 .trust { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; letter-spacing: .02em; color: var(--text); text-decoration: none; margin: -14px 0 26px; opacity: .92; }
 .trust:hover { opacity: 1; text-decoration: underline; text-underline-offset: 3px; }
 .trust__stars { color: var(--gold, #d6b26c); letter-spacing: 2px; font-size: 15px; }
+.promo-badge { display: inline-flex; align-items: center; gap: 8px; margin: -12px 0 26px; padding: 8px 14px; border: 1px solid var(--gold, #d6b26c); border-radius: 999px; color: var(--gold, #d6b26c); font-size: 14px; letter-spacing: .02em; text-decoration: none; }
+.promo-badge:hover { background: rgba(214,178,108,.12); }
+.promo-badge[hidden] { display: none; }
 .trust--contact { margin: 4px 0 22px; }
 .reviews[hidden] { display: none; }
 .reviews__more { text-align: center; margin-top: 44px; }

@@ -205,9 +205,20 @@ function brokerCost(price) {
   return Math.round(price * (settings.brokerShare || 0.85) * 100) / 100;
 }
 
+// fleet-config.mjs "promo": a lower markup until the end of its `until` day, Miami time
+function promoRate() {
+  const p = settings.promo;
+  if (!p || p.markup == null || !p.until) return null;
+  const today = new Date().toLocaleDateString("en-CA", { timeZone: TZ });
+  return today <= p.until ? p.markup : null;
+}
+
 function markup(price, rate) {
   const step = settings.roundTo || 1;
-  return Math.ceil((price * (1 + (rate != null ? rate : settings.markup || 0))) / step) * step;
+  let r = rate != null ? rate : settings.markup || 0;
+  const promo = promoRate();
+  if (promo != null) r = Math.min(r, promo);
+  return Math.ceil((price * (1 + r)) / step) * step;
 }
 
 // ---------- Yachts straight from their owner ----------
