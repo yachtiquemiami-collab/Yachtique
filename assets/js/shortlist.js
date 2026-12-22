@@ -69,7 +69,7 @@
       [yq.t("f.length", "Length"), function (y) { return y.feet + " ft"; }],
       [yq.t("f.guests", "Guests"), function (y) { return y.guests ? yq.t("f.upto", "Up to") + " " + y.guests : "—"; }],
       [yq.t("f.cabins", "Cabins"), function (y) { return y.cabins || "—"; }],
-      [t("sl.from", "From"), function (y) { var d = y.durations[0]; return "<b>" + money(d.price) + "</b> / " + esc(yq.dur(d.label)); }],
+      [t("sl.from", "From"), function (y) { var d = y.durations[0]; return "<b>" + (d.was > d.price ? '<s class="was">' + money(d.was) + "</s> " : "") + money(d.price) + "</b> / " + esc(yq.dur(d.label)); }],
       [t("sl.longest", "Longest day"), function (y) { var d = y.durations[y.durations.length - 1]; return y.durations.length > 1 ? money(d.price) + " / " + esc(yq.dur(d.label)) : "—"; }],
       [t("sl.departs", "Departs from"), places],
       [yq.t("f.crew", "Crew"), function (y) { return y.crew && y.crew.length ? esc(y.crew.join(", ")) : "—"; }],

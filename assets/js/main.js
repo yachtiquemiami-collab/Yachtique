@@ -40,6 +40,8 @@ var REVIEWS = [
     });
   }
   function money(n) { return "$" + Number(n).toLocaleString("en-US"); }
+  // During a promo the regular price shows crossed out before the promo price
+  function priceTag(n, was) { return was > n ? '<s class="was">' + money(was) + "</s> " + money(n) : money(n); }
   function sized(src, w) { return src + (src.indexOf("?") > -1 ? "&" : "?") + "width=" + w; }
   function label(y) { return y.name + " (" + y.feet + "ft " + y.builder + ")"; }
   function shortDur(d) { return d.replace(/ hours?$/, "h"); }
@@ -82,7 +84,7 @@ var REVIEWS = [
           ((yq.lang() === "es" && y.taglineEs) || y.tagline ? '<p class="yacht__tag">' + esc((yq.lang() === "es" && y.taglineEs) || y.tagline) + "</p>" : "") +
           // The first three durations side by side, cheapest marina
           '<ul class="yacht__rates">' + y.durations.slice(0, 3).map(function (d) {
-            return "<li><span>" + esc(yq.dur(shortDur(d.label))) + "</span><b>" + money(d.price) + "</b></li>";
+            return "<li><span>" + esc(yq.dur(shortDur(d.label))) + "</span><b>" + priceTag(d.price, d.was) + "</b></li>";
           }).join("") + "</ul>" +
           '<div class="yacht__row yacht__row--foot"><span class="yacht__avail" hidden></span>' +
           '<a class="yacht__link" href="/yachts/' + esc(y.handle) + '">' + t("btn.viewyacht", "View yacht") + ' <span aria-hidden="true">→</span></a></div>' +
@@ -320,7 +322,7 @@ var REVIEWS = [
       return '<button type="button" class="ydlg__thumb js-thumb' + (n ? "" : " is-active") + '" data-src="' + esc(src) + '"><img src="' + esc(sized(src, 200)) + '" alt="" loading="lazy"></button>';
     }).join("");
     var prices = y.durations.map(function (d) {
-      return "<li><span>" + esc(yq.dur(d.label)) + "</span><b>" + money(d.price) + "</b></li>";
+      return "<li><span>" + esc(yq.dur(d.label)) + "</span><b>" + priceTag(d.price, d.was) + "</b></li>";
     }).join("");
     var waText = t("m.wa.yacht", "Hi Yachtique, I'm interested in {y}", { y: label(y) }) +
       (want.date ? t("m.on", " on {d}", { d: niceDate(want.date) }) : "") + (want.guests ? t("m.forg", " for {g} guests", { g: want.guests }) : "") + ".";

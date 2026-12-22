@@ -245,7 +245,7 @@ export function simCard(y, extra = "") {
           <div class="yacht__body">
             <div class="yacht__row"><h3><a href="/yachts/${esc(y.handle)}">${esc(y.name)}</a></h3></div>
             <p class="yacht__model">${modelLine(y)}</p>
-            <ul class="yacht__rates">${y.durations.slice(0, 3).map((d) => `<li><span data-dur>${esc(shortDur(d.label))}</span><b>${money(d.price)}</b></li>`).join("")}</ul>
+            <ul class="yacht__rates">${y.durations.slice(0, 3).map((d) => `<li><span data-dur>${esc(shortDur(d.label))}</span><b>${priceTag(d.price, d.was)}</b></li>`).join("")}</ul>
             <div class="yacht__row yacht__row--foot"><span class="yacht__extra"></span><a class="yacht__link" href="/yachts/${esc(y.handle)}"><span data-i18n="btn.viewyacht">View yacht</span> <span aria-hidden="true">→</span></a></div>
           </div>
         </article>`;
@@ -312,7 +312,7 @@ ${footerHtml("/")}
 }
 
 // CSS/JS version: bump on every CSS or JS change (also in the .html files)
-export const V = "20261117a";
+export const V = "20261221p";
 
 // Header shared by every page (index.html carries a copy of the same markup)
 export function navHtml() {
@@ -417,6 +417,14 @@ export function payBadges(label = "Secure checkout by Stripe") {
 }
 
 export function money(n) { return "$" + Number(n).toLocaleString("en-US"); }
+// A price with its regular price crossed out before it, during a promo (fleet "was" prices)
+export function priceTag(n, was) { return was > n ? `<s class="was">${money(was)}</s> ${money(n)}` : money(n); }
+// The lowest starting price of a list of yachts, with its regular price during a promo
+export function fromTag(yachts) {
+  if (!yachts.length) return "";
+  const y = yachts.reduce((a, b) => (b.from < a.from ? b : a));
+  return priceTag(y.from, y.fromWas);
+}
 export function sized(src, w) { return src + (src.indexOf("?") > -1 ? "&" : "?") + "width=" + w; }
 export function shortDur(d) { return d.replace(/ hours?$/, "h"); }
 export function list(arr) { return arr && arr.length ? arr.map(esc).join(" · ") : "—"; }

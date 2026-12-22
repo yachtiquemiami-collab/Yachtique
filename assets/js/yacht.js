@@ -153,6 +153,7 @@
   var depSel = document.getElementById("ybDeparture");
   var fromB = document.querySelector(".ybook__from b");
   function money(n) { return "$" + Number(n).toLocaleString("en-US"); }
+  function priceTag(n, was) { return was > n ? '<s class="was">' + money(was) + "</s> " + money(n) : money(n); }
   function chosenDur() { var c = form && form.querySelector('[name="duration"]:checked'); return c ? c.value : ""; }
   // Yachts with their own Monday-to-Thursday prices: a Mon–Thu date uses them
   function weekdayPrices() {
@@ -165,10 +166,13 @@
     var dur = chosenDur();
     var wk = weekdayPrices();
     // Each duration card shows its price from the chosen marina
-    var here = wk || (y.departures[depSel.selectedIndex] || {}).prices || {};
+    var dep = y.departures[depSel.selectedIndex] || {};
+    var here = wk || dep.prices || {};
+    // Regular prices during a promo, shown crossed out
+    var was = (wk ? y.weekdayWas : dep.was) || {};
     [].forEach.call(form.querySelectorAll("[data-dur-price]"), function (b) {
-      var p = here[b.getAttribute("data-dur-price")];
-      if (p) b.textContent = money(p);
+      var k = b.getAttribute("data-dur-price"), p = here[k];
+      if (p) b.innerHTML = priceTag(p, was[k]);
     });
     [].forEach.call(depSel.options, function (o, i) {
       var p = (y.departures[i] || {}).prices || {};
@@ -177,7 +181,7 @@
     var pick = wk || (y.departures[depSel.selectedIndex] || {}).prices || {};
     var fromDur = document.querySelector("[data-from-dur]");
     if (fromB && pick[dur]) {
-      fromB.textContent = money(pick[dur]);
+      fromB.innerHTML = priceTag(pick[dur], was[dur]);
       if (fromDur) fromDur.textContent = window.yq ? yq.dur(dur.replace(/ hours?$/, "h")) : dur.replace(/ hours?$/, "h");
     }
   }

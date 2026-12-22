@@ -26,6 +26,18 @@ export default async (req) => {
     // Yachts we get straight from their owner (fleet-config.mjs "direct")
     yachts.push(...directYachts().filter((y) => !hidden.has(y.handle)));
 
+    // During a promo (fleet-config.mjs "promo") each price also carries its regular price ("was"), so the site
+    // can show it crossed out next to the promo price. Same yachts, priced again without the promo.
+    if (promoRate() != null) {
+      ignorePromo = true;
+      const regular = {};
+      try {
+        for (const p of products) if (yachts.some((y) => y.handle === p.handle)) regular[p.handle] = toYacht(p);
+        for (const y of directYachts()) regular[y.handle] = y;
+      } finally { ignorePromo = false; }
+      yachts.forEach((y) => addWas(y, regular[y.handle]));
+    }
+
     await Promise.all(
       yachts.map(async (y) => {
         const cal = y.calendar || (settings.calendars || {})[y.handle];
@@ -213,10 +225,37 @@ function promoRate() {
   return today <= p.until ? p.markup : null;
 }
 
+// The regular price of a price during a promo: higher only (an override or fixed price stays the same)
+function addWas(y, reg) {
+  if (!reg) return;
+  const was = (now, then) => (then > now ? then : undefined);
+  y.durations.forEach((d) => {
+    const r = reg.durations.find((x) => x.label === d.label);
+    const w = r && was(d.price, r.price);
+    if (w) d.was = w;
+  });
+  const fw = was(y.from, reg.from);
+  if (fw) y.fromWas = fw;
+  if (y.weekday && reg.weekday) {
+    const m = {};
+    for (const [l, v] of Object.entries(y.weekday)) { const w = was(v, reg.weekday[l]); if (w) m[l] = w; }
+    if (Object.keys(m).length) y.weekdayWas = m;
+  }
+  (y.departures || []).forEach((dep) => {
+    const r = (reg.departures || []).find((x) => x.name === dep.name);
+    if (!r) return;
+    const m = {};
+    for (const [l, v] of Object.entries(dep.prices)) { const w = was(v, r.prices[l]); if (w) m[l] = w; }
+    if (Object.keys(m).length) dep.was = m;
+  });
+}
+
+let ignorePromo = false;
+
 function markup(price, rate) {
   const step = settings.roundTo || 1;
   let r = rate != null ? rate : settings.markup || 0;
-  const promo = promoRate();
+  const promo = ignorePromo ? null : promoRate();
   if (promo != null) r = Math.min(r, promo);
   return Math.ceil((price * (1 + r)) / step) * step;
 }

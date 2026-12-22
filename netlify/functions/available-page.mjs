@@ -1,7 +1,7 @@
 // GET /available
 // "Available this week": every yacht with a free day in the next seven days, straight from the yacht calendars.
 // Free = no booking that day; partly booked = another charter that day, some hours may still be free.
-import { SITE, WA, V, loadFleet, simCard, unavailable, page, html, esc, money } from "../lib/site.mjs";
+import { SITE, WA, V, loadFleet, simCard, unavailable, page, html, esc, money, fromTag } from "../lib/site.mjs";
 
 export default async (req) => {
   const fleet = await loadFleet(req);
@@ -70,7 +70,7 @@ function body(days, rows, freeWeekend, from) {
       <ul class="ahero__facts avfacts">
         <li><b>${rows.length}</b><span data-i18n="av.count">Yachts free this week</span></li>
         <li><b>${freeWeekend}</b><span data-i18n="av.weekend">Free this weekend</span></li>
-        ${from ? `<li><b>${money(from)}</b><span data-i18n="av.from">Starting rate</span></li>` : ""}
+        ${from ? `<li><b>${fromTag(rows.map((r) => r.y))}</b><span data-i18n="av.from">Starting rate</span></li>` : ""}
       </ul>
     </header>
 

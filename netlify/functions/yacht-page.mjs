@@ -1,7 +1,7 @@
 // GET /yachts/:handle
 // One page per yacht, built from the live fleet (/api/fleet) so it always matches the home page.
 // Rendered on the server so WhatsApp, iMessage and Google see the yacht's name, price and photo.
-import { SITE, WA, V, loadFleet, simCard, unavailable, page, html, esc, json, money, sized, shortDur, list, payBadges, FOOD_URL } from "../lib/site.mjs";
+import { SITE, WA, V, loadFleet, simCard, unavailable, page, html, esc, json, money, priceTag, sized, shortDur, list, payBadges, FOOD_URL } from "../lib/site.mjs";
 
 // Start times on the form: every half hour from 9am to 6pm, so a 4-hour charter ends by 10pm (YCN's hours)
 const START_OPTIONS = `<option value="" data-i18n="form.flexible">Flexible</option>${["9:00 am", "9:30 am", "10:00 am", "10:30 am", "11:00 am", "11:30 am", "12:00 pm", "12:30 pm", "1:00 pm", "1:30 pm", "2:00 pm", "2:30 pm", "3:00 pm", "3:30 pm", "4:00 pm", "4:30 pm", "5:00 pm", "5:30 pm", "6:00 pm"].map((t) => `<option>${t}</option>`).join("")}`;
@@ -86,9 +86,9 @@ function yachtBody(y, others) {
         <section class="ysection">
           <h2 data-i18n="y.rates">Rates</h2>
           ${y.weekday ? `<p class="yrates__head" data-i18n="y.weekend">Friday to Sunday</p>` : ""}
-          <ul class="ydlg__prices yrates">${y.durations.map((d) => `<li><span data-dur>${esc(d.label)}</span><b>${money(d.price)}</b></li>`).join("")}</ul>
+          <ul class="ydlg__prices yrates">${y.durations.map((d) => `<li><span data-dur>${esc(d.label)}</span><b>${priceTag(d.price, d.was)}</b></li>`).join("")}</ul>
           ${y.weekday ? `<p class="yrates__head" data-i18n="y.weekdays">Monday to Thursday</p>
-          <ul class="ydlg__prices yrates">${Object.entries(y.weekday).map(([l, p]) => `<li><span data-dur>${esc(l)}</span><b>${money(p)}</b></li>`).join("")}</ul>` : ""}
+          <ul class="ydlg__prices yrates">${Object.entries(y.weekday).map(([l, p]) => `<li><span data-dur>${esc(l)}</span><b>${priceTag(p, (y.weekdayWas || {})[l])}</b></li>`).join("")}</ul>` : ""}
           ${y.direct && y.gratuityIncluded
             ? `<p class="muted ydlg__small" data-i18n="y.ratesnotedirect">Gratuity for the crew is included. A 4% service fee and sales tax apply. Your final quote is confirmed on inquiry.</p>`
             : `<p class="muted ydlg__small" data-i18n="y.ratesnote">Starting rates from the lowest-priced pickup point. A 4% service fee and sales tax apply. Gratuity is not included: 15–18% is customary, given directly to the captain on the day, not through Yachtique. Your final quote is confirmed on inquiry.</p>`}
@@ -120,7 +120,7 @@ function yachtBody(y, others) {
 
       <aside class="ybook" id="book">
         <div class="ybook__card">
-          <p class="ybook__from"><span data-i18n="card.From">From</span> <b>${money(first.price)}</b> / <span data-from-dur>${esc(shortDur(first.label))}</span></p>
+          <p class="ybook__from"><span data-i18n="card.From">From</span> <b>${priceTag(first.price, first.was)}</b> / <span data-from-dur>${esc(shortDur(first.label))}</span></p>
           <form class="form ybook__form" name="enquiry" method="POST" action="/thank-you.html" data-netlify="true" netlify-honeypot="bot-field">
             <input type="hidden" name="form-name" value="enquiry">
             <input type="hidden" name="yacht" value="${esc(label)}">
@@ -138,7 +138,7 @@ function yachtBody(y, others) {
             </label>
             <fieldset class="ydurs">
               <legend data-i18n="form.duration">Duration</legend>
-              <div class="ydurs__grid">${y.durations.map((d, i) => `<label class="ydur"><input type="radio" name="duration" value="${esc(d.label)}"${i ? "" : " checked"}><span><i data-dur>${esc(d.label)}</i><b data-dur-price="${esc(d.label)}">${money(d.price)}</b></span></label>`).join("")}<label class="ydur ydur--unsure"><input type="radio" name="duration" value="Not sure yet"><span><i data-i18n="form.notsure">Not sure yet</i></span></label></div>
+              <div class="ydurs__grid">${y.durations.map((d, i) => `<label class="ydur"><input type="radio" name="duration" value="${esc(d.label)}"${i ? "" : " checked"}><span><i data-dur>${esc(d.label)}</i><b data-dur-price="${esc(d.label)}">${priceTag(d.price, d.was)}</b></span></label>`).join("")}<label class="ydur ydur--unsure"><input type="radio" name="duration" value="Not sure yet"><span><i data-i18n="form.notsure">Not sure yet</i></span></label></div>
             </fieldset>
             <fieldset class="form__checks ybook__extras">
               <legend data-i18n="x.title">Add to your day</legend>
@@ -184,7 +184,7 @@ function yachtBody(y, others) {
   <a href="#book" class="mobilebar__gold js-tobook" data-i18n="mb.request">Request</a>
 </div>
 
-<script type="application/json" id="yachtData">${json({ name: y.name, images: y.images, busy: y.busy || null, busyHours: y.busyHours || null, durations: y.durations, departures: y.departures || [], weekday: y.weekday || null }).replace(/</g, "\\u003c")}</script>
+<script type="application/json" id="yachtData">${json({ name: y.name, images: y.images, busy: y.busy || null, busyHours: y.busyHours || null, durations: y.durations, departures: y.departures || [], weekday: y.weekday || null, weekdayWas: y.weekdayWas || null }).replace(/</g, "\\u003c")}</script>
 <script src="/assets/js/datepicker.js?v=${V}" defer></script>
 <script src="/assets/js/yacht.js?v=${V}" defer></script>`;
 }

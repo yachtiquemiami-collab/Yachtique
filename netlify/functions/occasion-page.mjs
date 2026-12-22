@@ -1,7 +1,7 @@
 // GET /occasions/:slug
 // One page per occasion (sunset, birthday, bachelorette, sandbar, corporate, proposal), in English and Spanish.
 // The words live in OCCASIONS in ../lib/site.mjs; the recommended yachts come from the live fleet.
-import { SITE, WA, OCCASIONS, loadFleet, simCard, unavailable, page, html, esc, money } from "../lib/site.mjs";
+import { SITE, WA, OCCASIONS, loadFleet, simCard, unavailable, page, html, esc, money, fromTag } from "../lib/site.mjs";
 
 export default async (req, context) => {
   const slug = (context.params && context.params.slug) || "";
@@ -66,7 +66,7 @@ function body(occ, yachts, from) {
       <p class="ahero__intro" data-i18n="o.intro">${esc(en.intro)}</p>
       <ul class="ahero__facts">
         <li><b>${yachts.length}</b><span data-i18n="o.count">Yachts we recommend</span></li>
-        ${from ? `<li><b>${money(from)}</b><span data-i18n="o.from">Starting rate</span></li>` : ""}
+        ${from ? `<li><b>${fromTag(yachts)}</b><span data-i18n="o.from">Starting rate</span></li>` : ""}
         <li><b>1</b><span data-i18n="o.broker">Broker for every detail</span></li>
       </ul>
       <div class="ahero__ctas">

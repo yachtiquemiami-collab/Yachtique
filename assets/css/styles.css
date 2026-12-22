@@ -1043,3 +1043,7 @@ button.cal__d--free:hover, button.cal__d--partial:hover { border-color: var(--go
 .ptmsg { margin: 0; font-size: 14px; color: var(--gold-light); }
 .ptmsg.is-bad { color: #e8a39a; }
 @media (max-width: 640px) { .ptform .form__row { grid-template-columns: 1fr; } }
+
+/* Promo prices: the regular price crossed out before the promo price (fleet "was" prices) */
+.was { text-decoration: line-through; text-decoration-thickness: 1px; color: var(--muted); font-weight: 400; font-size: .62em; margin-right: .3em; opacity: .85; }
+.yacht__rates .was, .ydur .was { display: block; margin: 0 0 1px; font-size: 12px; line-height: 1.2; }

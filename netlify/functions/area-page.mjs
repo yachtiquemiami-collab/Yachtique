@@ -1,7 +1,7 @@
 // GET /yacht-charter/:area
 // One landing page per charter area (Miami Beach, Fort Lauderdale, Bahamas...), listing the yachts
 // that depart from there. Areas and their wording live in ../lib/site.mjs (AREAS).
-import { SITE, WA, V, AREAS, AREAS_ES, yachtsIn, loadFleet, simCard, unavailable, page, html, esc, json, money, sized } from "../lib/site.mjs";
+import { SITE, WA, V, AREAS, AREAS_ES, yachtsIn, loadFleet, simCard, unavailable, page, html, esc, json, money, fromTag, sized } from "../lib/site.mjs";
 
 export default async (req, context) => {
   const slug = (context.params && context.params.area) || "";
@@ -68,7 +68,7 @@ function body(area, yachts, from, cover) {
       <p class="ahero__intro" data-i18n="a.intro">${esc(area.intro)}</p>
       <ul class="ahero__facts">
         <li><b>${yachts.length}</b><span data-i18n="a.count">${yachts.length === 1 ? "Yacht" : "Yachts"} available</span></li>
-        ${from ? `<li><b>${money(from)}</b><span data-i18n="a.from">Starting rate</span></li>` : ""}
+        ${from ? `<li><b>${fromTag(yachts)}</b><span data-i18n="a.from">Starting rate</span></li>` : ""}
         <li><b>${points.length || "—"}</b><span data-i18n="${points.length === 1 ? "a.points1" : "a.points"}">${points.length === 1 ? "Departure point" : "Departure points"}</span></li>
       </ul>
     </div>
