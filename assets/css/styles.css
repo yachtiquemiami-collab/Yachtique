@@ -1061,3 +1061,20 @@ button.cal__d--free:hover, button.cal__d--partial:hover { border-color: var(--go
 .yfaq__more { margin-top: 18px; }
 .yfaq__more a { color: var(--gold); text-decoration: none; font-weight: 700; font-size: 14px; letter-spacing: .04em; }
 @media (max-width: 400px) { .lang button { padding: 6px 8px; } }
+
+/* Header fit: longer Portuguese/Spanish menu labels and the 3-language switch on medium screens */
+.nav__inner { gap: 20px; }
+.nav__links a { white-space: nowrap; }
+@media (max-width: 1320px) and (min-width: 1001px) {
+  .nav__links { gap: 24px; }
+  .nav__links a:not(.btn) { letter-spacing: .08em; }
+  .nav__logo img { width: 150px; }
+  .lang { margin-left: 18px; }
+}
+@media (max-width: 1160px) and (min-width: 1001px) {
+  .nav__links { gap: 16px; }
+  .nav__links a:not(.btn) { font-size: 12px; letter-spacing: .05em; }
+  .nav__links .btn { padding: 12px 18px; }
+  .nav__logo img { width: 130px; }
+  .lang button { padding: 7px 9px; }
+}
