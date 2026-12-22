@@ -293,6 +293,9 @@ export function page({ title, description = "", image = `${SITE}/assets/img/og-i
   <link rel="stylesheet" href="/assets/css/styles.css?v=${V}">
   <script src="/assets/js/core.js?v=${V}" defer></script>
   ${jsonld ? `<script type="application/ld+json">${json(jsonld).replace(/</g, "\\u003c")}</script>` : ""}
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2ZKE6PGJL4"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-2ZKE6PGJL4');</script>
 </head>
 <body class="is-subpage"${bodyAttrs ? ` ${bodyAttrs}` : ""}>
 
