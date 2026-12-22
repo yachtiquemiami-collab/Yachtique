@@ -41,7 +41,7 @@ export default {
   brokerShare: 0.85,
   brokerListedOnly: true,
   featured: ["prestige-58", "matrix", "aqua-life", "bimini-blue", "sea-suite", "dont-tell-mom", "orca", "makebighappen"],
-  hide: [],
+  hide: ["dont-tell-mom"], // Dec 21: YCN lists the same price for 4/6/8 hours; hidden until Etienne confirms
   priceOverrides: {},
   // One short line under the model on each fleet card: [English, Spanish]. Direct yachts can also set tagline/taglineEs.
   taglines: {
