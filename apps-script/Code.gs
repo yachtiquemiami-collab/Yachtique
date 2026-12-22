@@ -146,7 +146,7 @@ function doPost(e) {
       sheet.appendRow([
         new Date(), "New", safe(q.name), safe(q.phone), safe(q.email), safe(q.date),
         safe(q.guests), safe(q.duration), safe(q.yacht), safe(q.extras), safe(q.message), "",
-        safe(q.source), q.lang === "es" ? "Spanish" : "English"
+        safe(q.source), q.lang === "es" ? "Spanish" : q.lang === "pt" ? "Portuguese" : "English"
       ]);
       // A short reference for the enquiry: YQ-1002, YQ-1003... (row number + 1000)
       const row = sheet.getLastRow();
@@ -598,7 +598,7 @@ function saveEvent(ev) {
   const lock = LockService.getScriptLock();
   lock.waitLock(20000);
   try {
-    sheet.appendRow([new Date(), safe(ev.e), safe(ev.p), safe(ev.y), safe(ev.v), ev.l === "es" ? "Spanish" : "English",
+    sheet.appendRow([new Date(), safe(ev.e), safe(ev.p), safe(ev.y), safe(ev.v), ev.l === "es" ? "Spanish" : ev.l === "pt" ? "Portuguese" : "English",
       safe(ev.s), safe(ev.d), safe(ev.h)]);
   } finally {
     lock.releaseLock();
@@ -881,7 +881,7 @@ function sendOwnerAlert(q, to, cc) {
   // One tap to answer the request: each opens a page with a single confirm button
   const decide = q.ref
     ? '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 26px;border:1px solid ' + C.gold + ';border-radius:16px;border-collapse:separate;background:' + C.inner + '"><tr><td align="center" style="padding:20px 14px 12px">' +
-      '<div style="font-family:' + SANS + ';font-size:10px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:' + C.gold + ';padding-bottom:12px">Answer ' + esc(q.ref) + (q.lang === "es" ? " &middot; client wrote in Spanish" : "") + "</div>" +
+      '<div style="font-family:' + SANS + ';font-size:10px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:' + C.gold + ';padding-bottom:12px">Answer ' + esc(q.ref) + (q.lang === "es" ? " &middot; client wrote in Spanish" : /^(pt|portu)/i.test(q.lang || "") ? " &middot; client browsed in Portuguese (emails go in English)" : "") + "</div>" +
       button(decideUrl(q.ref, "accept"), "Accept", true) + button(decideUrl(q.ref, "decline"), "Decline", false) +
       '<div style="font-family:' + SANS + ';font-size:12px;line-height:1.6;color:' + C.muted + ';padding-top:4px">The client gets a branded email' + (q.lang === "es" ? " in Spanish" : "") + " the moment you confirm.</div></td></tr></table>"
     : "";
