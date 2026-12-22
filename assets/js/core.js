@@ -181,6 +181,12 @@
     return saved && Date.now() - saved.t < 60 * 86400000 ? saved.c : "";
   })();
 
+  // Google Ads: an inquiry (form sent or WhatsApp tapped) counts as a lead for the ads
+  function adsLead() {
+    if (typeof window.gtag !== "function") return;
+    window.gtag("event", "conversion", { send_to: "AW-18590271031/59mECMnjwtIdELeMxKBF", transport_type: "beacon" });
+  }
+
   function track(event, data) {
     if (/^(localhost|127\.)/.test(location.hostname)) return;
     data = data || {};
@@ -248,7 +254,7 @@
     var a = e.target.closest("a[href]");
     if (!a) return;
     var href = a.getAttribute("href") || "";
-    if (/wa\.me\//.test(href)) track("whatsapp", { v: placeOf(a), y: a.getAttribute("data-yacht") || "" });
+    if (/wa\.me\//.test(href)) { track("whatsapp", { v: placeOf(a), y: a.getAttribute("data-yacht") || "" }); adsLead(); }
     else if (/^tel:/.test(href)) track("call", { v: placeOf(a) });
     else if (/^mailto:/.test(href)) track("email", { v: placeOf(a) });
     else if (/instagram\.com/.test(href)) track("instagram", { v: placeOf(a) });
@@ -279,6 +285,7 @@
     });
     var y = f.querySelector('[name="yacht"]');
     track("enquiry", { v: placeOf(f), y: y ? y.value : "" });
+    adsLead();
   }, true);
 
   // Email typos (gmal.com, hotmial.com, .con): a "Did you mean…?" under the field, one tap fixes it.

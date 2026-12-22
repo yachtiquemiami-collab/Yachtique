@@ -56,7 +56,8 @@ export default async (req, context) => {
   const t = url.searchParams.get("t") || "";
   const qs = url.searchParams.get("lang");
   let L = qs === "es" || qs === "en" ? qs : "en";
-  const page = (title, inner, status) => cardPage(title, inner, status, L);
+  let head = "";
+  const page = (title, inner, status) => cardPage(title, inner, status, L, head);
   const say = (title, p, status = 200, ref2) => page(title, `<h1>${esc(title)}</h1><p class="dnote">${esc(p)}</p>${waBtn(ref2 || ref)}`, status);
   const waBtn = (r) => `<a class="btn btn--wa btn--block" href="https://wa.me/${WA}?text=${encodeURIComponent(T[L].waPay(r))}" target="_blank" rel="noopener"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#icon-wa"/></svg>${T[L].chat}</a>`;
 
@@ -78,7 +79,10 @@ export default async (req, context) => {
     const s = await stripe(key, "GET", `checkout/sessions/${encodeURIComponent(sid)}`).catch(() => null);
     if (s && s.client_reference_id === ref && s.payment_status === "paid") {
       const p = await sheet({ type: "paid", ref, amount: s.amount_total, payment: s.payment_intent || s.id }).catch(() => null);
-      if (p && p.ok) q = p.enquiry;
+      if (p && p.ok) {
+        q = p.enquiry;
+        head = adsBooking(ref, s.amount_total / 100);
+      }
     } else if (s && s.client_reference_id === ref && s.status === "complete") {
       return page(S.waitHead, `<p class="eyebrow">${esc(ref)}</p><h1>${S.waitHead}</h1><p class="dnote">${S.waitP}</p>${waBtn(ref)}`);
     }
@@ -240,4 +244,13 @@ function tipPicker(q, S, r) {
           });
         })();
       </script>`;
+}
+
+// Google Ads: a paid booking, sent once, on the page Stripe returns the client to right after paying
+function adsBooking(ref, value) {
+  const id = "AW-18590271031";
+  const ev = { send_to: id + "/TdWcCMzjwtIdELeMxKBF", value: Math.round(value * 100) / 100, currency: "USD", transaction_id: ref };
+  return `<script async src="https://www.googletagmanager.com/gtag/js?id=${id}"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${id}');gtag('event','conversion',${JSON.stringify(ev)});</script>
+`;
 }

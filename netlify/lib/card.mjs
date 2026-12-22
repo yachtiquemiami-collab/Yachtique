@@ -44,13 +44,13 @@ export function usd(n) {
   return "$" + Number(n || 0).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 }
 
-export function cardPage(title, inner, status = 200, lang = "en") {
+export function cardPage(title, inner, status = 200, lang = "en", head = "") {
   return new Response(`<!doctype html>
 <html lang="${lang === "es" ? "es" : "en"}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)} | Yachtique</title><meta name="robots" content="noindex, nofollow">
 <link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600&family=Lato:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/css/styles.css?v=${V}">
-</head><body class="dpage">
+${head}</head><body class="dpage">
 <main class="dwrap"><div class="dcard">
   <img src="/assets/img/logo-stacked-notag.png" alt="Yachtique" class="dlogo" width="160" height="54">
   ${inner}

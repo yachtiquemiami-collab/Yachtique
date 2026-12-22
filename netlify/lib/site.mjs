@@ -353,7 +353,7 @@ export function page({ title, description = "", image = `${SITE}/assets/img/og-i
   ${jsonld ? `<script type="application/ld+json">${json(jsonld).replace(/</g, "\\u003c")}</script>` : ""}
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-2ZKE6PGJL4"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-2ZKE6PGJL4');</script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-2ZKE6PGJL4');gtag('config','AW-18590271031');</script>
 </head>
 <body class="is-subpage"${bodyAttrs ? ` ${bodyAttrs}` : ""}>
 
@@ -371,7 +371,7 @@ ${footerHtml("/")}
 }
 
 // CSS/JS version: bump on every CSS or JS change (also in the .html files)
-export const V = "20261222b";
+export const V = "20261222c";
 
 // Header shared by every page (index.html carries a copy of the same markup)
 export function navHtml() {
