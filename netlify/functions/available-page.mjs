@@ -37,6 +37,17 @@ export default async (req) => {
       "av.other.btn": "Buscar otra fecha", "av.empty": "Ningún yate libre ese día. Pruebe otro día o escríbanos.",
       "av.hold": "Los fines de semana se llenan rápido. Escríbanos por WhatsApp para reservar el suyo.",
     },
+    pt: {
+      _title: "Iates disponíveis esta semana em Miami | Yachtique",
+      "av.eyebrow": "Disponibilidade ao vivo", "av.title": "Disponíveis esta semana",
+      "av.intro": "Iates com dias livres nos próximos sete dias, direto dos calendários de cada iate. Atualizado a cada hora.",
+      "av.count": "Iates livres esta semana", "av.weekend": "Livres neste fim de semana", "av.from": "Tarifa a partir de",
+      "av.all": "A semana toda", "av.free": "Livre", "av.part": "Parcial", "av.legend.free": "Dia livre", "av.legend.part": "Parcialmente reservado",
+      "av.none": "Esta semana está lotada. Fale conosco e buscaremos a melhor alternativa.",
+      "av.other": "Outra data?", "av.other.p": "Escolha qualquer data na página inicial e mostramos os iates livres nesse dia.",
+      "av.other.btn": "Buscar outra data", "av.empty": "Nenhum iate livre nesse dia. Tente outro dia ou fale conosco.",
+      "av.hold": "Os fins de semana lotam rápido. Fale conosco pelo WhatsApp para reservar o seu.",
+    },
     body: body(days, rows, freeWeekend, from),
   }), 200);
 };
@@ -90,7 +101,7 @@ function body(days, rows, freeWeekend, from) {
         <p class="lead" data-i18n="av.other.p">Pick any date on the home page and we show you the yachts free that day.</p>
       </div>
       <div class="acta__btns">
-        <a href="${esc(wa)}" data-wa-es="Hola Yachtique, me gustaría un yate esta semana." class="btn btn--wa" target="_blank" rel="noopener" data-track="available-cta"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#icon-wa"/></svg><span data-i18n="wa.chat">Chat on WhatsApp</span></a>
+        <a href="${esc(wa)}" data-wa-es="Hola Yachtique, me gustaría un yate esta semana." data-wa-pt="Olá Yachtique, gostaria de um iate esta semana." class="btn btn--wa" target="_blank" rel="noopener" data-track="available-cta"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#icon-wa"/></svg><span data-i18n="wa.chat">Chat on WhatsApp</span></a>
         <a href="/#top" class="btn btn--gold" data-i18n="av.other.btn">Search another date</a>
       </div>
     </section>
@@ -98,7 +109,7 @@ function body(days, rows, freeWeekend, from) {
 </main>
 
 <div class="mobilebar">
-  <a href="${esc(wa)}" data-wa-es="Hola Yachtique, me gustaría un yate esta semana." target="_blank" rel="noopener"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#icon-wa"/></svg>WhatsApp</a>
+  <a href="${esc(wa)}" data-wa-es="Hola Yachtique, me gustaría un yate esta semana." data-wa-pt="Olá Yachtique, gostaria de um iate esta semana." target="_blank" rel="noopener"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#icon-wa"/></svg>WhatsApp</a>
   <a href="/#contact" class="mobilebar__gold" data-i18n="mb.enquire">Inquire</a>
 </div>
 <script src="/assets/js/available.js?v=${V}" defer></script>`;

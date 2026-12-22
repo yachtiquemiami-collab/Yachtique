@@ -46,6 +46,17 @@ export default async (req, context) => {
       "o.plan.p": "Díganos la fecha, el número de invitados y lo que imagina. Le enviamos opciones con precios claros, normalmente en menos de una hora.",
       "o.all": "Ver toda la flota",
     },
+    pt: {
+      _title: `${occ.pt.title} | Yachtique`,
+      "o.eyebrow": occ.pt.eyebrow, "o.name": occ.pt.name, "o.title": occ.pt.title, "o.intro": occ.pt.intro, "o.cta": occ.pt.cta,
+      ...Object.fromEntries(occ.pt.ideas.flatMap((d, i) => [[`o.i${i}h`, d[0]], [`o.i${i}p`, d[1]]])),
+      "o.exp": "Experiências", "o.ideas.eyebrow": "O que organizamos", "o.ideas.title": "Ideias para o dia",
+      "o.yachts.eyebrow": "Nossa recomendação", "o.yachts.title": "Iates que recomendamos",
+      "o.count": "Iates recomendados", "o.from": "Tarifa a partir de", "o.broker": "Broker para cada detalhe",
+      "o.more": "Mais ocasiões", "o.plan": "Conte-nos sua ideia",
+      "o.plan.p": "Diga a data, o número de convidados e o que você imagina. Enviamos opções com preços claros, normalmente em menos de uma hora.",
+      "o.all": "Ver toda a frota",
+    },
     body: body(occ, yachts, from),
   }), 200);
 };
@@ -71,7 +82,7 @@ function body(occ, yachts, from) {
       </ul>
       <div class="ahero__ctas">
         <a href="${plan}" class="btn btn--gold" data-track="occasion-hero" data-i18n="o.cta">${esc(en.cta)}</a>
-        <a href="${esc(wa)}" data-wa-es="${esc(occ.es.wa)}" class="btn btn--wa" target="_blank" rel="noopener" data-track="occasion-hero"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#icon-wa"/></svg><span data-i18n="wa.chat">Chat on WhatsApp</span></a>
+        <a href="${esc(wa)}" data-wa-es="${esc(occ.es.wa)}" data-wa-pt="${esc(occ.pt.wa)}" class="btn btn--wa" target="_blank" rel="noopener" data-track="occasion-hero"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#icon-wa"/></svg><span data-i18n="wa.chat">Chat on WhatsApp</span></a>
       </div>
     </div>
     <div class="ahero__media"><img src="${occ.photo}" alt="${esc(occ.alt)}" fetchpriority="high"></div>
@@ -104,7 +115,7 @@ function body(occ, yachts, from) {
         <p class="lead" data-i18n="o.plan.p">Share the date, the number of guests and what you have in mind. We send options with clear pricing, usually within the hour.</p>
       </div>
       <div class="acta__btns">
-        <a href="${esc(wa)}" data-wa-es="${esc(occ.es.wa)}" class="btn btn--wa" target="_blank" rel="noopener" data-track="occasion-cta"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#icon-wa"/></svg><span data-i18n="wa.chat">Chat on WhatsApp</span></a>
+        <a href="${esc(wa)}" data-wa-es="${esc(occ.es.wa)}" data-wa-pt="${esc(occ.pt.wa)}" class="btn btn--wa" target="_blank" rel="noopener" data-track="occasion-cta"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#icon-wa"/></svg><span data-i18n="wa.chat">Chat on WhatsApp</span></a>
         <a href="${plan}" class="btn btn--gold" data-track="occasion-cta" data-i18n="o.cta">${esc(en.cta)}</a>
       </div>
     </section>
@@ -117,7 +128,7 @@ function body(occ, yachts, from) {
 </main>
 
 <div class="mobilebar">
-  <a href="${esc(wa)}" data-wa-es="${esc(occ.es.wa)}" target="_blank" rel="noopener"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#icon-wa"/></svg>WhatsApp</a>
+  <a href="${esc(wa)}" data-wa-es="${esc(occ.es.wa)}" data-wa-pt="${esc(occ.pt.wa)}" target="_blank" rel="noopener"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#icon-wa"/></svg>WhatsApp</a>
   <a href="${plan}" class="mobilebar__gold" data-i18n="mb.enquire">Inquire</a>
 </div>`;
 }

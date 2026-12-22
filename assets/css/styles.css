@@ -1047,3 +1047,17 @@ button.cal__d--free:hover, button.cal__d--partial:hover { border-color: var(--go
 /* Promo prices: the regular price crossed out before the promo price (fleet "was" prices) */
 .was { text-decoration: line-through; text-decoration-thickness: 1px; color: var(--muted); font-weight: 400; font-size: .62em; margin-right: .3em; opacity: .85; }
 .yacht__rates .was, .ydur .was { display: block; margin: 0 0 1px; font-size: 12px; line-height: 1.2; }
+
+/* Questions about this yacht (yacht pages) */
+.yfaq { margin: 64px 0 8px; max-width: 860px; }
+.yfaq .title { margin-bottom: 18px; }
+.yfaq__item { border-bottom: 1px solid rgba(201, 165, 100, .28); }
+.yfaq__item summary { list-style: none; cursor: pointer; padding: 18px 36px 18px 0; position: relative; font-family: var(--serif); font-size: 19px; color: var(--white); }
+.yfaq__item summary::-webkit-details-marker { display: none; }
+.yfaq__item summary::after { content: ""; position: absolute; right: 6px; top: 50%; width: 9px; height: 9px; margin-top: -7px; border-right: 1.5px solid var(--gold); border-bottom: 1.5px solid var(--gold); transform: rotate(45deg); transition: transform .2s; }
+.yfaq__item[open] summary::after { transform: rotate(225deg); margin-top: -2px; }
+.yfaq__item summary:focus-visible { outline: 1px solid var(--gold); outline-offset: 4px; }
+.yfaq__item p { margin: 0 0 20px; color: var(--muted); line-height: 1.65; max-width: 70ch; }
+.yfaq__more { margin-top: 18px; }
+.yfaq__more a { color: var(--gold); text-decoration: none; font-weight: 700; font-size: 14px; letter-spacing: .04em; }
+@media (max-width: 400px) { .lang button { padding: 6px 8px; } }

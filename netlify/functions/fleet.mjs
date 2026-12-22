@@ -72,10 +72,10 @@ export default async (req) => {
       (y.departures || []).forEach((p) => { delete p.costs; });
       delete y.weekdayCosts;
     });
-    // One-line card taglines (fleet-config.mjs "taglines"): [English, Spanish]
+    // One-line card taglines (fleet-config.mjs "taglines"): [English, Spanish, Portuguese]
     yachts.forEach((y) => {
       const tl = (settings.taglines || {})[y.handle];
-      if (tl) { y.tagline = tl[0]; y.taglineEs = tl[1] || ""; }
+      if (tl) { y.tagline = tl[0]; y.taglineEs = tl[1] || ""; y.taglinePt = tl[2] || ""; }
     });
     // Always lowest starting price to highest (then smaller first on a tie)
     yachts.sort((a, b) => a.from - b.from || a.feet - b.feet);
@@ -288,6 +288,7 @@ function directYachts() {
       summary: c.summary || "",
       tagline: c.tagline || "",
       taglineEs: c.taglineEs || "",
+      taglinePt: c.taglinePt || "",
       about: c.about || [],
       images: (c.images || []).slice(0, 14),
       durations,

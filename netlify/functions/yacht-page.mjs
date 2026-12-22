@@ -24,13 +24,20 @@ export default async (req, context) => {
     description: `${y.name}, a ${y.feet}ft ${y.builder} ${y.type.toLowerCase()} for private charter${y.guests ? ` for up to ${y.guests} guests` : ""}. From ${money(y.from)}. Live availability and booking with Yachtique Miami.`,
     image: y.images[0] ? sized(y.images[0], 1200) : `${SITE}/assets/img/og-image.png`,
     canonical: `${SITE}/yachts/${y.handle}`,
-    jsonld: productLd(y),
+    jsonld: [productLd(y), faqLd(y)],
     body: yachtBody(y, similar(fleet, y)),
     bodyAttrs: `data-yacht="${esc(y.handle)}"`,
     es: {
       _title: `${y.name} · Alquiler de yate ${y.builder} de ${y.feet} pies en Miami | Yachtique`,
       "y.sub": `${esc(y.builder)} · ${y.feet} ft${y.guests ? ` · hasta ${y.guests} invitados` : ""}${(y.locations || [])[0] ? ` · ${esc(y.locations[0])}` : ""}`,
       "y.allphotos": `Ver las ${y.images.length} fotos`,
+      ...faqDict(y, "es"),
+    },
+    pt: {
+      _title: `${y.name} · Aluguel de iate ${y.builder} de ${y.feet} pés em Miami | Yachtique`,
+      "y.sub": `${esc(y.builder)} · ${y.feet} ft${y.guests ? ` · até ${y.guests} convidados` : ""}${(y.locations || [])[0] ? ` · ${esc(y.locations[0])}` : ""}`,
+      "y.allphotos": `Ver as ${y.images.length} fotos`,
+      ...faqDict(y, "pt"),
     },
   }), 200);
 };
@@ -55,6 +62,7 @@ function yachtBody(y, others) {
   const photos = y.images.slice(0, 5);
   const wa = `https://wa.me/${WA}?text=${encodeURIComponent(`Hi Yachtique, I'm interested in ${label}.`)}`;
   const waEs = `Hola Yachtique, me interesa ${label}.`;
+  const waPt = `Olá Yachtique, tenho interesse no ${label}.`;
 
   return `
 <main class="ypage">
@@ -156,12 +164,14 @@ function yachtBody(y, others) {
             <label><span data-i18n="form.else">Anything else?</span><textarea name="message" rows="3" placeholder="Occasion, pickup point, special requests…" data-i18n-attr="placeholder:form.else.ph"></textarea></label>
             <button type="submit" class="btn btn--gold btn--block"><span data-i18n="y.request">Request</span> ${esc(y.name)}</button>
           </form>
-          <a href="${esc(wa)}" data-wa-es="${esc(waEs)}" data-yacht="${esc(y.handle)}" class="btn btn--wa btn--block" target="_blank" rel="noopener"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#icon-wa"/></svg><span data-i18n="wa.ask">Ask on WhatsApp</span></a>
+          <a href="${esc(wa)}" data-wa-es="${esc(waEs)}" data-wa-pt="${esc(waPt)}" data-yacht="${esc(y.handle)}" class="btn btn--wa btn--block" target="_blank" rel="noopener"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#icon-wa"/></svg><span data-i18n="wa.ask">Ask on WhatsApp</span></a>
           <p class="ybook__note" data-i18n="y.nopay">No payment now. We reply with options, usually within the hour.</p>
           ${payBadges()}
         </div>
       </aside>
     </div>
+
+    ${faqHtml(y)}
 
     ${others.length ? `
     <section class="ysimilar">
@@ -180,7 +190,7 @@ function yachtBody(y, others) {
 </div>
 
 <div class="mobilebar">
-  <a href="${esc(wa)}" data-wa-es="${esc(waEs)}" data-yacht="${esc(y.handle)}" target="_blank" rel="noopener"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#icon-wa"/></svg>WhatsApp</a>
+  <a href="${esc(wa)}" data-wa-es="${esc(waEs)}" data-wa-pt="${esc(waPt)}" data-yacht="${esc(y.handle)}" target="_blank" rel="noopener"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#icon-wa"/></svg>WhatsApp</a>
   <a href="#book" class="mobilebar__gold js-tobook" data-i18n="mb.request">Request</a>
 </div>
 
@@ -189,6 +199,111 @@ function yachtBody(y, others) {
 <script src="/assets/js/yacht.js?v=${V}" defer></script>`;
 }
 
+
+// ---------- Questions about this yacht ----------
+// The answers follow the site FAQ (faq.html) and the booking terms; the yacht's own details (guests, marina,
+// gratuity) are filled in. Each item: [English, Spanish, Portuguese] for the question and the answer.
+function faqItems(y) {
+  const n = y.guests;
+  const deps = (y.departures || []).map((d) => d.name);
+  const marinas = deps.length ? deps : (y.locations || []);
+  const one = marinas.length === 1;
+  const where = marinas.slice(0, 4).join(", ");
+  const tipIn = !!y.gratuityIncluded;
+  const items = [];
+
+  items.push([
+    [`What is included in the price of ${y.name}?`, `¿Qué incluye el precio de ${y.name}?`, `O que está incluído no preço do ${y.name}?`],
+    [
+      `The rate covers ${y.name} for the hours you book, with a licensed captain${y.crew && y.crew.length > 1 ? " and crew" : ""}. On most day charters, fuel, water, soft drinks, ice and towels are included, and your quote confirms it. A 4% service fee and Florida sales tax are added on top. ${tipIn ? "The gratuity for the crew is already included." : "The crew gratuity is not included: 15–18% is customary, given directly to the captain on the day."}`,
+      `La tarifa cubre ${y.name} durante las horas que reserve, con capitán con licencia${y.crew && y.crew.length > 1 ? " y tripulación" : ""}. En la mayoría de los alquileres de día se incluyen el combustible, agua, refrescos, hielo y toallas, y su cotización lo confirma. Se suman un cargo por servicio del 4% y el impuesto de ventas de Florida. ${tipIn ? "La propina para la tripulación ya está incluida." : "La propina para la tripulación no está incluida: lo habitual es del 15 al 18%, entregada directamente al capitán el día del alquiler."}`,
+      `A tarifa cobre o ${y.name} pelas horas que você reservar, com capitão habilitado${y.crew && y.crew.length > 1 ? " e tripulação" : ""}. Na maioria dos passeios de um dia, combustível, água, refrigerantes, gelo e toalhas estão incluídos, e o seu orçamento confirma isso. São acrescentados uma taxa de serviço de 4% e o imposto sobre vendas da Flórida. ${tipIn ? "A gorjeta da tripulação já está incluída." : "A gorjeta da tripulação não está incluída: o habitual é de 15 a 18%, entregue diretamente ao capitão no dia do passeio."}`,
+    ],
+  ]);
+  if (n) items.push([
+    [`How many guests can come on ${y.name}?`, `¿Cuántos invitados pueden venir en ${y.name}?`, `Quantos convidados podem ir no ${y.name}?`],
+    [
+      `Up to ${n} guests. Everyone on board counts, including children and babies. For a bigger group we can suggest two yachts travelling together.`,
+      `Hasta ${n} invitados. Cuentan todas las personas a bordo, incluidos niños y bebés. Para un grupo más grande podemos sugerir dos yates navegando juntos.`,
+      `Até ${n} convidados. Todas as pessoas a bordo contam, incluindo crianças e bebês. Para um grupo maior, podemos sugerir dois iates navegando juntos.`,
+    ],
+  ]);
+  if (marinas.length) items.push([
+    [`Where does ${y.name} depart from?`, `¿Desde dónde sale ${y.name}?`, `De onde sai o ${y.name}?`],
+    [
+      `${one ? `From ${where}.` : `You can board at ${where}${marinas.length > 4 ? " and more" : ""}; prices can differ by marina.`} We confirm the exact marina and meeting time with your booking. Pickup from another dock is sometimes possible for an extra fee.`,
+      `${one ? `Desde ${where}.` : `Puede embarcar en ${where}${marinas.length > 4 ? " y otros puertos" : ""}; los precios pueden variar según el puerto.`} Confirmamos la marina exacta y la hora de encuentro con su reserva. A veces es posible recogerlos en otro muelle por un cargo adicional.`,
+      `${one ? `De ${where}.` : `Você pode embarcar em ${where}${marinas.length > 4 ? " e outras marinas" : ""}; os preços podem variar conforme a marina.`} Confirmamos a marina exata e o horário de encontro com a sua reserva. Às vezes é possível embarcar em outro píer por uma taxa adicional.`,
+    ],
+  ]);
+  items.push([
+    ["Can we bring our own food and drinks?", "¿Podemos traer nuestra propia comida y bebida?", "Podemos levar nossa própria comida e bebida?"],
+    [
+      `Yes. Ready-to-eat food is best. Please leave red wine and anything in glass at home; spirits are welcome. Guests must be 21 or older to drink alcohol. We can also have chef boards, sliders or sushi from Yacht Bites waiting on board.`,
+      `Sí. Lo mejor es comida lista para comer. Por favor no traiga vino tinto ni nada en envases de vidrio; los licores son bienvenidos. Para beber alcohol hay que tener 21 años o más. También podemos tener tablas, sliders o sushi de Yacht Bites esperándole a bordo.`,
+      `Sim. O ideal é comida pronta para consumo. Por favor, não leve vinho tinto nem nada em embalagem de vidro; destilados são bem-vindos. É preciso ter 21 anos ou mais para consumir bebida alcoólica. Também podemos deixar tábuas, sliders ou sushi da Yacht Bites esperando a bordo.`,
+    ],
+  ]);
+  items.push([
+    ["What happens if the weather is bad?", "¿Qué pasa si hace mal tiempo?", "E se o tempo estiver ruim?"],
+    [
+      "Safety comes first, and the captain has the final say. If weather or a technical problem stops your charter, we move it to another available date or give you a credit for what you paid, valid for 12 months. Light rain or clouds usually do not stop a charter in Miami.",
+      "La seguridad es lo primero, y el capitán tiene la última palabra. Si el clima o un problema técnico impide su alquiler, lo pasamos a otra fecha disponible o le damos un crédito por lo pagado, válido por 12 meses. Una lluvia ligera o las nubes normalmente no impiden un alquiler en Miami.",
+      "A segurança vem em primeiro lugar, e o capitão tem a palavra final. Se o tempo ou um problema técnico impedir o seu passeio, nós o remarcamos para outra data disponível ou damos um crédito pelo valor pago, válido por 12 meses. Chuva fraca ou nuvens normalmente não impedem um passeio em Miami.",
+    ],
+  ]);
+  items.push([
+    ["Are children welcome?", "¿Se admiten niños?", "Crianças são bem-vindas?"],
+    [
+      "Yes. Children count towards the guest limit and must be supervised by an adult at all times. While the yacht is moving, children under 13 must wear a life jacket by law, and children's sizes are on board.",
+      "Sí. Los niños cuentan dentro del límite de invitados y deben estar siempre supervisados por un adulto. Mientras el yate navega, por ley los menores de 13 años deben llevar chaleco salvavidas, y hay tallas infantiles a bordo.",
+      "Sim. As crianças contam no limite de convidados e devem estar sempre acompanhadas por um adulto. Com o iate em movimento, por lei, menores de 13 anos devem usar colete salva-vidas, e há tamanhos infantis a bordo.",
+    ],
+  ]);
+  items.push([
+    ["What if we need to cancel or change the date?", "¿Y si necesitamos cancelar o cambiar la fecha?", "E se precisarmos cancelar ou mudar a data?"],
+    [
+      "More than 30 days before your charter, 80% of what you paid is refunded; 15 to 30 days before, 50%; less than 15 days before, there is no refund. Date changes depend on availability and may change the price.",
+      "Con más de 30 días de antelación se reembolsa el 80% de lo pagado; entre 15 y 30 días antes, el 50%; con menos de 15 días, no hay reembolso. Los cambios de fecha dependen de la disponibilidad y pueden cambiar el precio.",
+      "Com mais de 30 dias de antecedência, 80% do valor pago é reembolsado; de 15 a 30 dias antes, 50%; com menos de 15 dias, não há reembolso. Mudanças de data dependem da disponibilidade e podem alterar o preço.",
+    ],
+  ]);
+  items.push([
+    ["How do I book?", "¿Cómo reservo?", "Como faço a reserva?"],
+    [
+      `Pick a date and duration in the booking box and send your request, or message us on WhatsApp. We confirm ${y.name} is free, usually within the hour, and send a secure link to pay by card, Apple Pay or Google Pay. Your date is reserved once payment is received.`,
+      `Elija la fecha y la duración en el cuadro de reserva y envíe su solicitud, o escríbanos por WhatsApp. Confirmamos que ${y.name} está libre, normalmente en menos de una hora, y le enviamos un enlace seguro para pagar con tarjeta, Apple Pay o Google Pay. Su fecha queda reservada al recibir el pago.`,
+      `Escolha a data e a duração no quadro de reserva e envie sua solicitação, ou fale conosco pelo WhatsApp. Confirmamos que o ${y.name} está livre, normalmente em menos de uma hora, e enviamos um link seguro para pagar com cartão, Apple Pay ou Google Pay. Sua data fica reservada assim que o pagamento é recebido.`,
+    ],
+  ]);
+  return items;
+}
+function faqHtml(y) {
+  const items = faqItems(y);
+  return `
+    <section class="yfaq" aria-labelledby="yfaqTitle">
+      <h2 class="title" id="yfaqTitle" data-i18n="y.faq">Questions about ${esc(y.name)}</h2>
+      ${items.map(([q, a], i) => `<details class="yfaq__item"><summary data-i18n="y.fq${i}">${esc(q[0])}</summary><p data-i18n="y.fa${i}">${esc(a[0])}</p></details>`).join("")}
+      <p class="yfaq__more"><a href="/faq.html" data-i18n="y.faq.all">All questions and answers →</a></p>
+    </section>`;
+}
+function faqDict(y, lang) {
+  const k = lang === "es" ? 1 : 2;
+  const d = {
+    "y.faq": lang === "es" ? `Preguntas sobre ${esc(y.name)}` : `Perguntas sobre o ${esc(y.name)}`,
+    "y.faq.all": lang === "es" ? "Todas las preguntas y respuestas →" : "Todas as perguntas e respostas →",
+  };
+  faqItems(y).forEach(([q, a], i) => { d[`y.fq${i}`] = esc(q[k]); d[`y.fa${i}`] = esc(a[k]); });
+  return d;
+}
+// Google's FAQ rich result for the page (English)
+function faqLd(y) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqItems(y).map(([q, a]) => ({ "@type": "Question", name: q[0], acceptedAnswer: { "@type": "Answer", text: a[0] } })),
+  };
+}
 
 function notFound() {
   return `

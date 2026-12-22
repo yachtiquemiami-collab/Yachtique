@@ -1,7 +1,7 @@
 // GET /yacht-charter/:area
 // One landing page per charter area (Miami Beach, Fort Lauderdale, Bahamas...), listing the yachts
 // that depart from there. Areas and their wording live in ../lib/site.mjs (AREAS).
-import { SITE, WA, V, AREAS, AREAS_ES, yachtsIn, loadFleet, simCard, unavailable, page, html, esc, json, money, fromTag, sized } from "../lib/site.mjs";
+import { SITE, WA, V, AREAS, AREAS_ES, AREAS_PT, yachtsIn, loadFleet, simCard, unavailable, page, html, esc, json, money, fromTag, sized } from "../lib/site.mjs";
 
 export default async (req, context) => {
   const slug = (context.params && context.params.area) || "";
@@ -33,6 +33,7 @@ export default async (req, context) => {
     },
     body: body(area, yachts, from, cover),
     es: areaEs(area, yachts.length),
+    pt: areaPt(area, yachts.length),
   }), 200);
 };
 
@@ -49,6 +50,20 @@ function areaEs(area, n) {
     "a.plan": `Planifique su día en ${es.short || area.short}`,
     "a.plan.p": "Díganos la fecha y el número de invitados. Le respondemos con los yates libres, normalmente en menos de una hora.",
     "a.more": "Más zonas de alquiler",
+  };
+}
+
+function areaPt(area, n) {
+  const pt = AREAS_PT[area.slug] || {};
+  return {
+    _title: `Aluguel de iates em ${pt.name || area.name} | Yachtique`,
+    "a.eyebrow": "Aluguel de iates", "a.name": pt.name, "a.intro": pt.intro, "a.short": pt.short,
+    "a.count": n === 1 ? "Iate disponível" : "Iates disponíveis", "a.from": "Tarifa a partir de",
+    "a.points1": "Ponto de saída", "a.points": "Pontos de saída", "a.departs": "Sai de",
+    "a.none": "Não há iates aqui no momento. Fale conosco e encontraremos o ideal.",
+    "a.plan": `Planeje seu dia em ${pt.short || area.short}`,
+    "a.plan.p": "Diga a data e o número de convidados. Respondemos com os iates livres, normalmente em menos de uma hora.",
+    "a.more": "Mais regiões de passeio",
   };
 }
 
@@ -87,7 +102,7 @@ function body(area, yachts, from, cover) {
         <p class="lead" data-i18n="a.plan.p">Tell us the date and number of guests. We reply with the yachts that are free, usually within the hour.</p>
       </div>
       <div class="acta__btns">
-        <a href="${esc(wa)}" data-wa-es="${esc(`Hola Yachtique, me gustaría alquilar un yate en ${(AREAS_ES[area.slug] || area).name}.`)}" class="btn btn--wa" target="_blank" rel="noopener"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#icon-wa"/></svg><span data-i18n="wa.chat">Chat on WhatsApp</span></a>
+        <a href="${esc(wa)}" data-wa-es="${esc(`Hola Yachtique, me gustaría alquilar un yate en ${(AREAS_ES[area.slug] || area).name}.`)}" data-wa-pt="${esc(`Olá Yachtique, gostaria de alugar um iate em ${(AREAS_PT[area.slug] || area).name}.`)}" class="btn btn--wa" target="_blank" rel="noopener"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#icon-wa"/></svg><span data-i18n="wa.chat">Chat on WhatsApp</span></a>
         <a href="/#contact" class="btn btn--gold" data-i18n="btn.enquiry">Send an inquiry</a>
       </div>
     </section>

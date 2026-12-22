@@ -40,6 +40,8 @@ var REVIEWS = [
     });
   }
   function money(n) { return "$" + Number(n).toLocaleString("en-US"); }
+  // The card one-liner in the visitor's language (English when there is no translation)
+  function tagline(y) { var L = yq.lang(); return (L === "es" && y.taglineEs) || (L === "pt" && y.taglinePt) || y.tagline || ""; }
   // During a promo the regular price shows crossed out before the promo price
   function priceTag(n, was) { return was > n ? '<s class="was">' + money(was) + "</s> " + money(n) : money(n); }
   function sized(src, w) { return src + (src.indexOf("?") > -1 ? "&" : "?") + "width=" + w; }
@@ -81,7 +83,7 @@ var REVIEWS = [
           '<div class="yacht__row"><h3><a href="/yachts/' + esc(y.handle) + '">' + esc(y.name) + "</a></h3></div>" +
           '<p class="yacht__model">' + esc(bits.join(" · ")) + "</p>" +
           // Optional one-liner (location and what's special), set per yacht in fleet-config
-          ((yq.lang() === "es" && y.taglineEs) || y.tagline ? '<p class="yacht__tag">' + esc((yq.lang() === "es" && y.taglineEs) || y.tagline) + "</p>" : "") +
+          (tagline(y) ? '<p class="yacht__tag">' + esc(tagline(y)) + "</p>" : "") +
           // The first three durations side by side, cheapest marina
           '<ul class="yacht__rates">' + y.durations.slice(0, 3).map(function (d) {
             return "<li><span>" + esc(yq.dur(shortDur(d.label))) + "</span><b>" + priceTag(d.price, d.was) + "</b></li>";
@@ -497,12 +499,12 @@ var REVIEWS = [
   var params = new URLSearchParams(location.search);
   var message = document.querySelector('.form textarea[name="message"]');
   var OCC = {
-    "sunset-cruise": ["Sunset cruise", "Crucero al atardecer"], "birthday": ["Birthday", "Cumpleaños"],
-    "bachelorette-bachelor": ["Bachelorette / bachelor party", "Despedida de soltera / soltero"], "sandbar-day": ["Sandbar day", "Día en el banco de arena"],
-    "corporate": ["Corporate / VIP", "Corporativo / VIP"], "proposal": ["Proposal", "Propuesta de matrimonio"],
+    "sunset-cruise": ["Sunset cruise", "Crucero al atardecer", "Passeio ao pôr do sol"], "birthday": ["Birthday", "Cumpleaños", "Aniversário"],
+    "bachelorette-bachelor": ["Bachelorette / bachelor party", "Despedida de soltera / soltero", "Despedida de solteira / solteiro"], "sandbar-day": ["Sandbar day", "Día en el banco de arena", "Dia no banco de areia"],
+    "corporate": ["Corporate / VIP", "Corporativo / VIP", "Corporativo / VIP"], "proposal": ["Proposal", "Propuesta de matrimonio", "Pedido de casamento"],
   };
   var occ = OCC[params.get("occasion")];
-  if (occ && message && !message.value) message.value = t("m.occasion", "Occasion") + ": " + occ[yq.lang() === "es" ? 1 : 0] + ". ";
+  if (occ && message && !message.value) message.value = t("m.occasion", "Occasion") + ": " + occ[{ es: 1, pt: 2 }[yq.lang()] || 0] + ". ";
   // A link straight to one yacht (?yacht=matrix), e.g. from an Instagram story: scroll to the fleet and open it
   function openFromLink() {
     var h = (params.get("yacht") || "").toLowerCase();

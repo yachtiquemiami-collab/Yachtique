@@ -21,7 +21,7 @@ export default async (req, context) => {
   const clip = (v, n) => String(v ?? "").replace(/[\r\n\t]/g, " ").slice(0, n);
   const event = {
     e: b.e, p: clip(b.p, 120), y: clip(b.y, 80), v: clip(b.v, 120),
-    l: b.l === "es" ? "es" : "en", s: clip(b.s, 80), d: b.d === "phone" ? "phone" : "desktop",
+    l: b.l === "es" || b.l === "pt" ? b.l : "en", s: clip(b.s, 80), d: b.d === "phone" ? "phone" : "desktop",
     h: new URL(req.url).hostname,
   };
   const send = fetch(url, {

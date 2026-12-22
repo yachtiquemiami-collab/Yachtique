@@ -1,7 +1,7 @@
 // GET /locations
 // Where we charter: every area (AREAS in ../lib/site.mjs) with a photo of a yacht that leaves from there, its
 // marinas, how many yachts leave from each and the lowest 4-hour price there, and a link to the area page.
-import { SITE, WA, V, AREAS, AREAS_ES, yachtsIn, loadFleet, unavailable, page, html, esc, money, sized } from "../lib/site.mjs";
+import { SITE, WA, V, AREAS, AREAS_ES, AREAS_PT, yachtsIn, loadFleet, unavailable, page, html, esc, money, sized } from "../lib/site.mjs";
 
 export default async (req) => {
   const fleet = await loadFleet(req);
@@ -53,6 +53,16 @@ export default async (req) => {
       "l.plan": "¿No sabe desde dónde salir?", "l.plan.p": "Díganos dónde se aloja y qué le gustaría ver. Le recomendamos el puerto y el yate.",
       ...Object.fromEntries(AREAS.flatMap((a) => [[`l.name.${a.slug}`, (AREAS_ES[a.slug] || {}).name || a.name], [`l.intro.${a.slug}`, (AREAS_ES[a.slug] || {}).intro || a.intro]])),
     },
+    pt: {
+      "nav.home": "Início",
+      _title: "Onde navegamos: Miami, Fort Lauderdale, Palm Beach, Florida Keys e Bahamas | Yachtique",
+      "l.eyebrow": "Destinos", "l.title": "Onde navegamos",
+      "l.lead": "De Palm Beach a Key West e às Bahamas. Escolha a região e a marina que forem melhores para você: enviamos os iates livres a partir dali.",
+      "l.areas": "Regiões", "l.marinas": "Marinas de saída", "l.yachts": "Iates",
+      "l.from": "A partir de", "l.boats1": "iate", "l.boats": "iates", "l.see": "Ver os iates", "l.map": "Mapa",
+      "l.plan": "Não sabe de onde sair?", "l.plan.p": "Diga onde você está hospedado e o que gostaria de ver. Recomendamos a marina e o iate.",
+      ...Object.fromEntries(AREAS.flatMap((a) => [[`l.name.${a.slug}`, (AREAS_PT[a.slug] || {}).name || a.name], [`l.intro.${a.slug}`, (AREAS_PT[a.slug] || {}).intro || a.intro]])),
+    },
   }), 200);
 };
 
@@ -99,7 +109,7 @@ function body(areas, totalMarinas) {
         <p class="lead" data-i18n="l.plan.p">Tell us where you're staying and what you'd like to see. We'll recommend the marina and the yacht.</p>
       </div>
       <div class="acta__btns">
-        <a href="${esc(wa)}" data-wa-es="Hola Yachtique, ¿qué puerto nos conviene más?" class="btn btn--wa" target="_blank" rel="noopener"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#icon-wa"/></svg><span data-i18n="wa.chat">Chat on WhatsApp</span></a>
+        <a href="${esc(wa)}" data-wa-es="Hola Yachtique, ¿qué puerto nos conviene más?" data-wa-pt="Olá Yachtique, qual marina é melhor para nós?" class="btn btn--wa" target="_blank" rel="noopener"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#icon-wa"/></svg><span data-i18n="wa.chat">Chat on WhatsApp</span></a>
         <a href="/#contact" class="btn btn--gold" data-i18n="btn.enquiry">Send an inquiry</a>
       </div>
     </section>

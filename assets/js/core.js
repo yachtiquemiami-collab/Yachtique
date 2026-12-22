@@ -1,8 +1,9 @@
 // Loaded first on every page. Three shared jobs:
-//  1. Language: English / Spanish switch (same idea as Yacht Bites). Text marked data-i18n="key" is swapped
-//     for the Spanish in COMMON below or in the page's own <script type="application/json" id="i18n-es">.
-//     Attributes: data-i18n-attr="placeholder:key;aria-label:key". The choice is remembered; ?lang=es also works.
-//     Visitors whose browser is set to Spanish see Spanish first.
+//  1. Language: English / Spanish / Portuguese switch (same idea as Yacht Bites). Text marked data-i18n="key" is
+//     swapped for the translation in COMMON / COMMON_PT below or in the page's own
+//     <script type="application/json" id="i18n-es"> / id="i18n-pt">. A key with no Portuguese stays in English.
+//     Attributes: data-i18n-attr="placeholder:key;aria-label:key". The choice is remembered; ?lang=es / ?lang=pt work.
+//     Visitors whose browser is set to Spanish or Portuguese see that language first.
 //  2. Tracking: anonymous counts of page views and clicks (WhatsApp, calls, enquiries, yachts viewed), no cookies.
 //     Sent to /api/track, which writes them to the Events tab of the Yachtique Google Sheet.
 //  3. Shortlist: hearts on yachts, saved in this browser, compared at /shortlist.
@@ -65,34 +66,43 @@
     "type:Motor Yacht": "Yate a motor", "type:Express Cruiser": "Crucero exprés", "type:Power Catamaran": "Catamarán a motor",
     "type:Sailing catamaran": "Catamarán de vela", "type:Super Yacht": "Superyate", "type:Sport Yacht": "Yate deportivo",
   };
-  var PAGE = {};
-  try { var pd = document.getElementById("i18n-es"); if (pd) PAGE = JSON.parse(pd.textContent); } catch (e) {}
-  var ES = {};
-  [COMMON, PAGE].forEach(function (src) { for (var k in src) ES[k] = src[k]; });
+  // Portuguese (Brazil) for the same keys
+  var COMMON_PT = { "nav.fleet": "Frota", "nav.available": "Disponíveis", "nav.locations": "Destinos", "foot.locations": "Todos os destinos", "nav.experiences": "Experiências", "nav.concierge": "Concierge", "nav.about": "Sobre nós", "nav.enquire": "Reservar", "nav.menu": "Abrir menu", "foot.tag": "Aluguel privado de iates e concierge em Miami, organizado por um único broker, da primeira mensagem até o píer.", "foot.explore": "Explorar", "foot.fleet": "A frota", "foot.available": "Disponíveis esta semana", "foot.shortlist": "Minha seleção", "foot.concierge": "Concierge", "foot.partners": "Programa de parceiros", "foot.faq": "Perguntas frequentes", "foot.terms": "Condições de reserva", "foot.privacy": "Política de privacidade", "foot.where": "Onde navegamos", "foot.occasions": "Ocasiões", "foot.contact": "Contato", "foot.rights": "Yachtique. Miami, Flórida.", "wa.chat": "Conversar no WhatsApp", "wa.ask": "Perguntar no WhatsApp", "wa.short": "WhatsApp", "mb.enquire": "Reservar", "mb.request": "Solicitar", "btn.enquiry": "Enviar uma solicitação", "btn.viewyacht": "Ver iate", "btn.viewfleet": "Ver a frota", "btn.refresh": "Atualizar", "save.add": "Salvar na minha seleção", "save.remove": "Remover da minha seleção", "save.pill": "Minha seleção", "card.from": "a partir de", "card.guests": "convidados", "card.cabin": "cabine", "card.cabins": "cabines", "card.quick": "Visualização rápida de", "f.length": "Comprimento", "f.guests": "Convidados", "f.cabins": "Cabines", "f.sleeps": "Pernoites", "f.crew": "Tripulação", "f.builder": "Estaleiro", "f.upto": "Até", "y.rates": "Tarifas", "y.onboard": "A bordo", "y.availability": "Disponibilidade", "y.theyacht": "O iate", "y.departs": "Sai de", "y.toys": "Brinquedos aquáticos", "y.onboardinc": "Incluído a bordo", "f.baths": "Banheiros", "y.gratuity": "Gorjeta", "y.included": "Incluída", "y.notincluded": "Não incluída", "y.tipchoice": "15, 18 ou 20%, à sua escolha", "y.fromprop": "Da minha proposta: yachtique.co/p/{id}", "y.weekend": "Sexta a domingo", "y.weekdays": "Segunda a quinta", "y.ratesnotedirect": "A gorjeta da tripulação está incluída. Aplicam-se uma taxa de serviço de 4% e os impostos. Seu orçamento final é confirmado com a solicitação.", "y.ratesnote": "Tarifas a partir do ponto de saída mais econômico. Aplicam-se uma taxa de serviço de 4% e os impostos. A gorjeta não está incluída: o habitual é de 15 a 18%, entregue diretamente ao capitão no dia do passeio, não por meio da Yachtique. Seu orçamento final é confirmado com a solicitação.", "y.popnote": "Tarifas a partir de. Aplicam-se uma taxa de serviço de 4% e os impostos. A gorjeta não está incluída: o habitual é de 15 a 18%, entregue diretamente ao capitão no dia do passeio, não por meio da Yachtique. Seu orçamento final é confirmado com a solicitação.", "y.apa": "Em aluguéis de 24 horas ou mais, é cobrado antecipadamente um fundo de provisões (APA) de 35% do valor do aluguel para combustível, marinas, comida e bebida. O que não for usado é devolvido.", "y.noavail": "A disponibilidade deste iate é confirmada com a solicitação.", "y.full": "Ver todos os detalhes", "y.enquire": "Solicitar", "y.photos": "Ver as {n} fotos", "y.photo": "Ver foto", "y.similar": "Iates semelhantes", "y.english": "Descrição do iate em inglês.", "y.tap": "Toque em um dia livre para escolhê-lo", "y.request": "Solicitar", "y.nopay": "Sem pagamento agora. Respondemos com opções, normalmente em menos de uma hora.", "y.booked": "{y} está reservado nesta data. Envie sua solicitação mesmo assim e sugeriremos iates semelhantes.", "y.partial": "{y} tem outro passeio nesse dia. Ainda pode haver horários livres.", "y.partialAt": "{y} está reservado {t} nesse dia. Pode haver outros horários livres.", "y.bookedAt": "Reservado {t}", "t.range": "das {a} às {b}", "t.from": "a partir das {a}", "t.and": " e ", "form.taken": "reservado", "y.notfound": "Este iate não está disponível", "y.notfound.p": "Ele pode ter saído da frota. Veja os iates que podemos oferecer hoje.", "y.wait": "Um momento", "y.wait.p": "Estamos atualizando a frota. Atualize esta página em alguns segundos ou fale conosco pelo WhatsApp.", "form.date": "Data", "form.guests": "Convidados", "form.duration": "Duração", "form.name": "Nome", "form.phone": "Telefone / WhatsApp", "form.email": "E-mail", "form.else": "Algo mais?", "form.else.ph": "Ocasião, ponto de saída, pedidos especiais…", "form.notsure": "Ainda não sei", "x.title": "Adicione ao seu dia", "x.food": "Comida a bordo", "x.transport": "Transfer até a marina", "x.decor": "Decoração", "x.dj": "DJ", "x.toys": "Brinquedos aquáticos (jet ski, Seabob)", "x.photo": "Fotógrafo", "x.security": "Segurança", "y.food": "Comida a bordo", "y.food.p": "Tábuas do chef, sliders e sushi da Yacht Bites, entregues no píer antes de zarpar. Peça até as 16h do dia anterior.", "y.food.btn": "Ver o cardápio", "form.start": "Horário de saída", "form.flexible": "Flexível", "pay.secure": "Pagamento seguro com Stripe", "form.departure": "Ponto de saída", "form.tip": "Gorjeta", "form.tip.note": "É somada ao seu total, então não há nada a pagar a bordo.", "form.mean": "Você quis dizer {e}?", "cal.free": "Disponível", "cal.partial": "Parcialmente reservado", "cal.full": "Reservado", "cal.prev": "Mês anterior", "cal.next": "Próximo mês", "dp.pick": "Escolher data", "dp.clear": "Limpar", "dp.close": "Fechar", "dp.choose": "Escolha uma data", "dp.times": "Os horários são combinados com você", "dp.booked": "reservado", "dp.partial": "parcialmente reservado", "crumb.fleet": "A frota", "lang.label": "Idioma", "occ.sunset-cruise": "Passeios ao pôr do sol", "occ.birthday": "Aniversários e celebrações", "occ.bachelorette-bachelor": "Despedidas de solteiro e solteira", "occ.sandbar-day": "Dias no banco de areia", "occ.corporate": "Corporativo e VIP", "occ.proposal": "Pedidos de casamento", "area.miami-beach": "Miami Beach e Downtown Miami", "area.coconut-grove-key-biscayne": "Coconut Grove e Key Biscayne", "area.fort-lauderdale": "Fort Lauderdale", "area.palm-beach-boca-raton": "Palm Beach e Boca Raton", "area.key-west": "Key West", "area.bahamas-bimini": "Bimini e Bahamas", "save.cta": "Salvar", "save.saved": "Salvo", "card.From": "A partir de", "type:Motor Yacht": "Iate a motor", "type:Express Cruiser": "Lancha express", "type:Power Catamaran": "Catamarã a motor", "type:Sailing catamaran": "Catamarã à vela", "type:Super Yacht": "Superiate", "type:Sport Yacht": "Iate esportivo" };
+  function pageDict(id) { try { var pd = document.getElementById(id); return pd ? JSON.parse(pd.textContent) : {}; } catch (e) { return {}; } }
+  function merge(list) { var o = {}; list.forEach(function (src) { for (var k in src) o[k] = src[k]; }); return o; }
+  var ES = merge([COMMON, pageDict("i18n-es")]);
+  var PT = merge([COMMON_PT, pageDict("i18n-pt")]);
+  var DICT = { es: ES, pt: PT };
+  var LANGS = ["en", "es", "pt"];
 
   var params = new URLSearchParams(location.search);
   var asked = params.get("lang");
   // A page can ask for a default (a proposal written for a Spanish-speaking client): <body data-lang-default="es">
   var pageDefault = document.body && document.body.getAttribute("data-lang-default");
-  var lang = asked === "es" || asked === "en" ? asked
-    : pageDefault === "es" ? "es"
-    : store("yq_lang") || (/^es\b/i.test(navigator.language || "") ? "es" : "en");
-  if (asked === "es" || asked === "en") store("yq_lang", asked);
+  var saved = store("yq_lang");
+  var lang = LANGS.indexOf(asked) > -1 ? asked
+    : pageDefault === "es" || pageDefault === "pt" ? pageDefault
+    : LANGS.indexOf(saved) > -1 ? saved
+    : /^es\b/i.test(navigator.language || "") ? "es" : /^pt\b/i.test(navigator.language || "") ? "pt" : "en";
+  if (LANGS.indexOf(asked) > -1) store("yq_lang", asked);
 
+  // The translation of a key in the current language, or null (English then shows)
+  function tr(key) { var d = DICT[lang]; return d && d[key] != null ? d[key] : null; }
   function t(key, en, vars) {
-    var s = lang === "es" && ES[key] != null ? ES[key] : en;
+    var s = tr(key) != null ? tr(key) : en;
     if (vars) for (var v in vars) s = s.split("{" + v + "}").join(vars[v]);
     return s;
   }
   function type(tp) { return t("type:" + tp, tp); }
   function dur(label) {
-    if (lang !== "es") return label;
-    return String(label).replace(/(\d+)\s*hours?/i, "$1 horas").replace(/Day Trip/i, "excursión de un día").replace(/Multi-day \/ week/i, "Varios días / semana");
+    if (lang === "es") return String(label).replace(/(\d+)\s*hours?/i, "$1 horas").replace(/Day Trip/i, "excursión de un día").replace(/Multi-day \/ week/i, "Varios días / semana");
+    if (lang === "pt") return String(label).replace(/(\d+)\s*hours?/i, "$1 horas").replace(/Day Trip/i, "passeio de um dia").replace(/Multi-day \/ week/i, "Vários dias / semana");
+    return label;
   }
   // Booked hours on a partly booked day: [[780, 1020]] -> "from 1:00 pm to 5:00 pm" (Spanish: "de 13:00 a 17:00")
   function clock(m) {
     var h = Math.floor(m / 60) % 24, mi = ("0" + (m % 60)).slice(-2);
-    return lang === "es" ? h + ":" + mi : ((h + 11) % 12 + 1) + ":" + mi + (h < 12 ? " am" : " pm");
+    return lang !== "en" ? h + ":" + mi : ((h + 11) % 12 + 1) + ":" + mi + (h < 12 ? " am" : " pm");
   }
   function bookedTimes(ranges) {
     return (ranges || []).map(function (r) {
@@ -101,14 +111,14 @@
   }
   function guests(n) { return n + " " + t("card.guests", "guests"); }
   function cabins(n) { return n + " " + (n === 1 ? t("card.cabin", "cabin") : t("card.cabins", "cabins")); }
-  function locale() { return lang === "es" ? "es-US" : "en-US"; }
+  function locale() { return lang === "es" ? "es-US" : lang === "pt" ? "pt-BR" : "en-US"; }
 
   function apply() {
     document.documentElement.lang = lang;
     document.querySelectorAll("[data-i18n]").forEach(function (el) {
       if (el._yqEn == null) el._yqEn = el.innerHTML;
       var k = el.getAttribute("data-i18n");
-      el.innerHTML = lang === "es" && ES[k] != null ? ES[k] : el._yqEn;
+      el.innerHTML = tr(k) != null ? tr(k) : el._yqEn;
     });
     document.querySelectorAll("[data-i18n-attr]").forEach(function (el) {
       el.getAttribute("data-i18n-attr").split(";").forEach(function (pair) {
@@ -116,21 +126,21 @@
         if (!a || !k) return;
         el._yqAttr = el._yqAttr || {};
         if (el._yqAttr[a] == null) el._yqAttr[a] = el.getAttribute(a) || "";
-        el.setAttribute(a, lang === "es" && ES[k] != null ? ES[k] : el._yqAttr[a]);
+        el.setAttribute(a, tr(k) != null ? tr(k) : el._yqAttr[a]);
       });
     });
-    document.querySelectorAll("a[data-wa-es]").forEach(function (a) {
+    // WhatsApp links with a prefilled message: data-wa-es / data-wa-pt hold the translated message
+    document.querySelectorAll("a[data-wa-es], a[data-wa-pt]").forEach(function (a) {
       if (a._yqHref == null) a._yqHref = a.getAttribute("href");
-      a.setAttribute("href", lang === "es" ? a._yqHref.split("?")[0] + "?text=" + encodeURIComponent(a.getAttribute("data-wa-es")) : a._yqHref);
+      var msg = lang !== "en" && a.getAttribute("data-wa-" + lang);
+      a.setAttribute("href", msg ? a._yqHref.split("?")[0] + "?text=" + encodeURIComponent(msg) : a._yqHref);
     });
     document.querySelectorAll("[data-dur]").forEach(function (el) {
       if (el._yqEn == null) el._yqEn = el.textContent;
       el.textContent = dur(el._yqEn);
     });
-    if (ES._title) {
-      if (document._yqTitle == null) document._yqTitle = document.title;
-      document.title = lang === "es" ? ES._title : document._yqTitle;
-    }
+    if (document._yqTitle == null) document._yqTitle = document.title;
+    document.title = tr("_title") || document._yqTitle;
     document.querySelectorAll("[data-lang]").forEach(function (b) {
       var on = b.getAttribute("data-lang") === lang;
       b.classList.toggle("is-on", on);
@@ -139,7 +149,7 @@
   }
   var langSubs = [];
   function setLang(l) {
-    if (l === lang || (l !== "en" && l !== "es")) return;
+    if (l === lang || LANGS.indexOf(l) < 0) return;
     lang = l;
     store("yq_lang", l);
     apply();

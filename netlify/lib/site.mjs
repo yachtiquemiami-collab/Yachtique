@@ -51,6 +51,22 @@ export const AREAS_ES = {
     intro: "Cruce la corriente del Golfo hasta Bimini por un día, o alquile en Nassau desde Paradise Island para recorrer las Exumas y las islas exteriores, con capitán y tripulación que conocen estas aguas." },
 };
 
+// Portuguese (Brazil) for the area pages (shown when the visitor picks PT)
+export const AREAS_PT = {
+  "miami-beach": { name: "Miami Beach e Downtown Miami", short: "Miami Beach",
+    intro: "Embarque em South Beach, em Haulover ou em Downtown Miami e passe o dia na baía de Biscayne: o banco de areia de Haulover, as ilhas perto de Star Island e a orla de Miami Beach ao pôr do sol." },
+  "coconut-grove-key-biscayne": { name: "Coconut Grove e Key Biscayne", short: "Coconut Grove e Key Biscayne",
+    intro: "Saia de Bayshore Landing em Coconut Grove ou de No Name Harbor em Key Biscayne, a minutos do banco de areia de Nixon, de Stiltsville e das águas calmas do sul da baía de Biscayne." },
+  "fort-lauderdale": { name: "Fort Lauderdale", short: "Fort Lauderdale",
+    intro: "Navegue pelo Intracoastal diante das mansões à beira d'água de Fort Lauderdale, ancore em frente à praia ou suba a costa rumo ao norte com capitão e tripulação a bordo." },
+  "palm-beach-boca-raton": { name: "Palm Beach e Boca Raton", short: "Palm Beach e Boca",
+    intro: "Passeios a partir do Royal Yacht Club em Palm Beach e do Boca Resort, para dias em Lake Worth Lagoon, Boca Inlet e nas águas claras do Atlântico no condado de Palm Beach." },
+  "key-west": { name: "Key West", short: "Key West",
+    intro: "Passeios a partir da Stock Island Marina em Key West: snorkel nos recifes, bancos de areia e o pôr do sol de Key West, com travessias mais longas pelas Florida Keys." },
+  "bahamas-bimini": { name: "Bimini e Bahamas", short: "Bahamas e Bimini",
+    intro: "Atravesse a Corrente do Golfo até Bimini para um passeio de um dia, ou alugue em Nassau, a partir de Paradise Island, para conhecer as Exumas e as ilhas mais afastadas, com capitão e tripulação que conhecem essas águas." },
+};
+
 // Occasion pages at /occasions/<slug>. `pick` chooses the yachts we recommend; ideas are what we arrange.
 // Every claim here must stay true: we arrange extras through partners on request, prices come in the quote.
 export const OCCASIONS = [
@@ -70,7 +86,14 @@ export const OCCASIONS = [
         ["La ruta del horizonte", "Star Island, Fisher Island y el horizonte de Downtown, con una parada para nadar antes si el día está cálido."],
         ["Bebidas y bocados", "Traiga lo suyo o deje que organicemos un chef privado, tablas y champán a bordo."],
         ["Un momento especial", "Aniversarios, propuestas o simplemente una velada hermosa para dos o para doce."]],
-      cta: "Planificar mi atardecer", wa: "Hola Yachtique, me gustaría planificar un crucero al atardecer." } },
+      cta: "Planificar mi atardecer", wa: "Hola Yachtique, me gustaría planificar un crucero al atardecer." },
+    pt: { name: "Passeios ao pôr do sol", title: "Passeios de iate ao pôr do sol em Miami", eyebrow: "A hora dourada na baía de Biscayne",
+      intro: "O horizonte ficando rosa, música baixa e uma taça na mão. Um passeio privado ao pôr do sol é a forma mais bonita de ver Miami a partir da água.",
+      ideas: [["No ritmo da luz", "Planejamos a saída para que você esteja na água durante a última hora de sol e volte quando as luzes da cidade se acendem."],
+        ["A rota do skyline", "Star Island, Fisher Island e o skyline de Downtown, com uma parada para nadar antes se o dia estiver quente."],
+        ["Drinks e petiscos", "Traga os seus ou deixe que organizemos um chef particular, tábuas e champanhe a bordo."],
+        ["Um momento especial", "Aniversários de casamento, pedidos ou simplesmente uma noite linda para dois ou para doze."]],
+      cta: "Planejar meu pôr do sol", wa: "Olá Yachtique, gostaria de planejar um passeio ao pôr do sol." } },
 
   { slug: "birthday", photo: "/assets/img/photos/bow.jpg", alt: "Guest relaxing on the bow of a yacht",
     pick: (y) => y.feet >= 45,
@@ -88,7 +111,14 @@ export const OCCASIONS = [
         ["Su música", "Traiga su lista de canciones para el equipo de sonido, o reservamos un DJ para una verdadera fiesta."],
         ["Parada en el banco de arena", "Fondee en el banco de arena de Haulover o de Nixon para nadar, flotar y bailar en el agua."],
         ["Fotos para guardar", "Un fotógrafo a bordo, para que usted salga en las fotos en lugar de tomarlas."]],
-      cta: "Planificar mi cumpleaños", wa: "Hola Yachtique, me gustaría planificar un cumpleaños en yate." } },
+      cta: "Planificar mi cumpleaños", wa: "Hola Yachtique, me gustaría planificar un cumpleaños en yate." },
+    pt: { name: "Aniversários e celebrações", title: "Festas de aniversário em iate em Miami", eyebrow: "Comemore sobre a água",
+      intro: "Um aniversário do qual seus amigos vão falar por anos: um iate privado, a sua música, um bolo na proa e a baía inteira só para vocês.",
+      ideas: [["Bolo e decoração", "Conte o tema. Organizamos o bolo, os balões e as flores para que o iate esteja pronto quando você embarcar."],
+        ["A sua música", "Traga sua playlist para o som, ou reservamos um DJ para uma festa de verdade."],
+        ["Parada no banco de areia", "Ancore no banco de areia de Haulover ou de Nixon para nadar, boiar e dançar na água."],
+        ["Fotos para guardar", "Um fotógrafo a bordo, para que você apareça nas fotos em vez de tirá-las."]],
+      cta: "Planejar meu aniversário", wa: "Olá Yachtique, gostaria de planejar um aniversário em um iate." } },
 
   { slug: "bachelorette-bachelor", photo: "/assets/img/photos/swim.jpg", alt: "Guests on the swim platform of a catamaran",
     pick: (y) => y.feet >= 50,
@@ -106,7 +136,14 @@ export const OCCASIONS = [
         ["Flotadores y juguetes acuáticos", "Colchonetas flotantes, tablas de paddle y, en muchos yates, motos de agua o Seabobs bajo pedido."],
         ["Fiesta en el banco de arena", "Fondee con la música encendida en Haulover o Nixon, donde Miami va de fiesta sobre el agua."],
         ["Decoración y bebidas", "Bandas, globos y una nevera llena, preparados antes de su llegada."]],
-      cta: "Planificar la fiesta", wa: "Hola Yachtique, me gustaría planificar una despedida de soltera o soltero en yate." } },
+      cta: "Planificar la fiesta", wa: "Hola Yachtique, me gustaría planificar una despedida de soltera o soltero en yate." },
+    pt: { name: "Despedidas de solteiro e solteira", title: "Despedidas de solteira e solteiro em iate em Miami", eyebrow: "O último grande dia de festa",
+      intro: "Música, boias, o banco de areia e as suas pessoas favoritas. A maioria dos nossos iates maiores leva até 13 convidados, então o grupo todo navega junto.",
+      ideas: [["Espaço para o grupo", "Conveses amplos e até 13 convidados na maioria dos nossos iates maiores, para que ninguém fique no píer."],
+        ["Boias e brinquedos aquáticos", "Tapetes flutuantes, pranchas de stand-up paddle e, em muitos iates, jet skis ou Seabobs sob encomenda."],
+        ["Festa no banco de areia", "Ancore com a música ligada em Haulover ou Nixon, onde Miami faz festa sobre a água."],
+        ["Decoração e bebidas", "Faixas, balões e um cooler cheio, preparados antes da sua chegada."]],
+      cta: "Planejar a festa", wa: "Olá Yachtique, gostaria de planejar uma despedida de solteira ou solteiro em um iate." } },
 
   { slug: "sandbar-day", photo: "/assets/img/photos/sandbar.jpg", alt: "Guests paddleboarding beside a yacht at the sandbar",
     pick: (y) => (y.toys && y.toys.length) || /catamaran/i.test(y.type || ""),
@@ -124,7 +161,14 @@ export const OCCASIONS = [
         ["Nadar y flotar", "Colchonetas flotantes y tablas de paddle en la mayoría de los yates, y más juguetes bajo pedido."],
         ["Almuerzo a bordo", "Traiga un picnic, o le organizamos un catering entregado en el yate."],
         ["Sombra y comodidad", "Cubiertas techadas y camarotes, para que el día sea cómodo de la mañana a la tarde."]],
-      cta: "Planificar mi día", wa: "Hola Yachtique, me gustaría planificar un día en el banco de arena." } },
+      cta: "Planificar mi día", wa: "Hola Yachtique, me gustaría planificar un día en el banco de arena." },
+    pt: { name: "Dias no banco de areia", title: "Dias de iate nos bancos de areia de Miami", eyebrow: "Bancos de areia de Haulover e Nixon",
+      intro: "Água turquesa até a cintura, um tapete flutuante atrás do iate e almoço no convés. O banco de areia é o dia favorito de Miami na água.",
+      ideas: [["O banco de areia certo", "Haulover para a festa, Nixon em frente a Key Biscayne para águas mais calmas. Sugerimos o melhor para o seu dia e para a maré."],
+        ["Nadar e boiar", "Tapetes flutuantes e pranchas de stand-up paddle na maioria dos iates, e mais brinquedos sob encomenda."],
+        ["Almoço a bordo", "Traga um piquenique ou organizamos um catering entregue no iate."],
+        ["Sombra e conforto", "Conveses cobertos e cabines, para que o dia seja tranquilo da manhã ao fim da tarde."]],
+      cta: "Planejar meu dia", wa: "Olá Yachtique, gostaria de planejar um dia no banco de areia." } },
 
   { slug: "corporate", photo: "/assets/img/photos/aerial.jpg", alt: "Aerial view of a yacht on turquoise water",
     pick: (y) => y.feet >= 60,
@@ -142,7 +186,14 @@ export const OCCASIONS = [
         ["Catering y bar", "Un chef privado o catering y un bar preparado para sus invitados, organizados con antelación."],
         ["De la puerta al muelle", "Transporte con chofer desde la oficina o el hotel directamente a la marina."],
         ["Discreción", "Seguridad privada con licencia para invitados VIP, en tierra y en el agua."]],
-      cta: "Planificar un evento corporativo", wa: "Hola Yachtique, me gustaría planificar un alquiler corporativo o VIP." } },
+      cta: "Planificar un evento corporativo", wa: "Hola Yachtique, me gustaría planificar un alquiler corporativo o VIP." },
+    pt: { name: "Corporativo e VIP", title: "Aluguel de iates corporativo e eventos VIP em Miami", eyebrow: "Dias com clientes e eventos privados",
+      intro: "Receba clientes, recompense sua equipe ou feche um negócio em um lugar memorável. Um único broker cuida do iate, do catering, do transporte e da segurança, com discrição.",
+      ideas: [["Uma recepção que impressiona", "Um iate maior, com espaço para conversar, comer e apreciar a vista da cidade."],
+        ["Catering e bar", "Um chef particular ou catering e um bar preparado para seus convidados, organizados com antecedência."],
+        ["Da porta ao píer", "Transporte com motorista do escritório ou do hotel direto para a marina."],
+        ["Discrição", "Segurança privada licenciada para convidados VIP, em terra e na água."]],
+      cta: "Planejar um evento corporativo", wa: "Olá Yachtique, gostaria de planejar um passeio corporativo ou VIP." } },
 
   { slug: "proposal", photo: "/assets/img/photos/sunset2.jpg", alt: "Catamaran at anchor at sunset",
     pick: (y) => y.feet <= 60,
@@ -160,7 +211,14 @@ export const OCCASIONS = [
         ["Flores y champán", "Rosas, velas y una botella en hielo, preparadas antes de que suban a bordo."],
         ["Un fotógrafo escondido", "Cada segundo capturado, sin revelar el secreto."],
         ["Celebrar después", "Invite a familia y amigos a recibirlos en el muelle o a cenar después."]],
-      cta: "Planificar mi propuesta", wa: "Hola Yachtique, me gustaría planificar una propuesta de matrimonio en yate." } },
+      cta: "Planificar mi propuesta", wa: "Hola Yachtique, me gustaría planificar una propuesta de matrimonio en yate." },
+    pt: { name: "Pedidos de casamento", title: "Pedidos de casamento em iate em Miami", eyebrow: "A pergunta, sobre a água",
+      intro: "Só vocês dois, a baía ao pôr do sol e um anel. Planejamos cada detalhe em segredo para que a única surpresa seja a que você tem em mente.",
+      ideas: [["O momento perfeito", "Navegue na hora dourada e escolha o momento com o capitão, longe da multidão."],
+        ["Flores e champanhe", "Rosas, velas e uma garrafa no gelo, preparadas antes do embarque."],
+        ["Um fotógrafo escondido", "Cada segundo registrado, sem revelar o segredo."],
+        ["Comemorar depois", "Convide família e amigos para recebê-los no píer ou para um jantar depois."]],
+      cta: "Planejar meu pedido", wa: "Olá Yachtique, gostaria de planejar um pedido de casamento em um iate." } },
 ];
 
 // Words the server writes into Spanish strings
@@ -267,7 +325,7 @@ export function unavailable() {
 
 // ---------- shared page shell ----------
 
-export function page({ title, description = "", image = `${SITE}/assets/img/og-image.png`, canonical, jsonld, body, es = {}, robots = "", bodyAttrs = "" }) {
+export function page({ title, description = "", image = `${SITE}/assets/img/og-image.png`, canonical, jsonld, body, es = {}, pt = {}, robots = "", bodyAttrs = "" }) {
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -307,12 +365,13 @@ ${footerHtml("/")}
   <symbol id="icon-wa" viewBox="0 0 32 32"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-4-.5-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8.9 3.9.8a3.2 3.2 0 0 0 2.1-1.5 2.6 2.6 0 0 0 .2-1.5c-.1-.1-.3-.2-.6-.4z"/></symbol>
 </svg>
 <script type="application/json" id="i18n-es">${json(es).replace(/</g, "\\u003c")}</script>
+<script type="application/json" id="i18n-pt">${json(pt).replace(/</g, "\\u003c")}</script>
 </body>
 </html>`;
 }
 
 // CSS/JS version: bump on every CSS or JS change (also in the .html files)
-export const V = "20261221p";
+export const V = "20261222a";
 
 // Header shared by every page (index.html carries a copy of the same markup)
 export function navHtml() {
@@ -330,7 +389,7 @@ export function navHtml() {
       <a href="/#about" data-i18n="nav.about">About</a>
       <a href="/#contact" class="btn btn--gold btn--sm" data-i18n="nav.enquire">Inquire</a>
     </nav>
-    <div class="lang" role="group" aria-label="Language" data-i18n-attr="aria-label:lang.label"><button type="button" data-lang="en">EN</button><button type="button" data-lang="es">ES</button></div>
+    <div class="lang" role="group" aria-label="Language" data-i18n-attr="aria-label:lang.label"><button type="button" data-lang="en">EN</button><button type="button" data-lang="es">ES</button><button type="button" data-lang="pt">PT</button></div>
     <button class="nav__toggle" id="navToggle" aria-label="Open menu" data-i18n-attr="aria-label:nav.menu" aria-expanded="false" aria-controls="navLinks">
       <span></span><span></span>
     </button>

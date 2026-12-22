@@ -13,6 +13,11 @@ export default async () => html(page({
     "sl.eyebrow": "Mi selección", "sl.title": "Compare sus yates",
     "sl.intro": "Los yates que guardó, uno al lado del otro. Elija una fecha para ver cuáles están libres y envíe la lista a su grupo o a nosotros.",
   },
+  pt: {
+    _title: "Minha seleção | Yachtique",
+    "sl.eyebrow": "Minha seleção", "sl.title": "Compare seus iates",
+    "sl.intro": "Os iates que você salvou, lado a lado. Escolha uma data para ver quais estão livres e envie a lista para o seu grupo ou para nós.",
+  },
   body: `
 <main class="ypage slpage">
   <div class="container">

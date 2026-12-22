@@ -15,9 +15,22 @@
     "sl.msg": "Hola Yachtique, estos son los yates que me gustan:", "sl.msg.date": "Fecha", "sl.loading": "Cargando su selección…",
     "sl.error": "No pudimos cargar la flota. Actualice la página en unos segundos.",
   };
+  var PT = {
+    "sl.empty": "Sua seleção está vazia. Toque no coração de qualquer iate para salvá-lo aqui.",
+    "sl.browse": "Ver a frota", "sl.shared": "Seleção compartilhada", "sl.shared.p": "Alguém compartilhou estes iates com você.",
+    "sl.keep": "Salvar na minha seleção", "sl.kept": "Salvos na sua seleção",
+    "sl.date": "Verificar uma data", "sl.type": "Tipo", "sl.from": "A partir de", "sl.longest": "Dia mais longo",
+    "sl.departs": "Sai de", "sl.on": "Em", "sl.remove": "Remover", "sl.view": "Ver iate",
+    "sl.send": "Enviar minha seleção pelo WhatsApp", "sl.share": "Compartilhar com meu grupo", "sl.enquire": "Solicitar estes iates",
+    "sl.copied": "Link copiado. Cole no chat do seu grupo.", "sl.more": "mais",
+    "sl.free": "Disponível", "sl.partial": "Parcialmente reservado", "sl.full": "Reservado", "sl.unknown": "A confirmar",
+    "sl.msg": "Olá Yachtique, estes são os iates de que gostei:", "sl.msg.date": "Data", "sl.loading": "Carregando sua seleção…",
+    "sl.error": "Não conseguimos carregar a frota. Atualize a página em alguns segundos.",
+  };
   // Page strings join the shared dictionary
   var t = function (k, en, v) {
-    var s = window.yq && yq.lang() === "es" && ES[k] ? ES[k] : en;
+    var L = window.yq ? yq.lang() : "en", D = L === "es" ? ES : L === "pt" ? PT : null;
+    var s = D && D[k] ? D[k] : en;
     if (v) for (var x in v) s = s.split("{" + x + "}").join(v[x]);
     return s;
   };
